@@ -214,6 +214,7 @@
         <input type="number" id="rp" value="6" min="0" max="30" step="1" oninput="plan()">
         <p class="hint">Percent held back for the day-30 move.</p>
         <button class="btn" type="button" onclick="fill()">Size accounts to the budget</button>
+        <button class="btn" type="button" onclick="resetPlan()" style="background:#fff;color:var(--slate);border:1px solid var(--line);margin-left:6px">Reset</button>
         <p class="hint">Keeps your rates, holds the reserve, and splits the rest about 45 / 35 / 20 across the three plays.</p>
       </div>
     </div>
@@ -290,6 +291,7 @@
         <input type="number" id="cpm" value="15.78" min="1" step="0.01" oninput="calc()">
         <p class="hint">FY26 blended $15.78. US $15.66.</p>
       </div>
+      <button class="btn" type="button" onclick="resetCalc()" style="background:#fff;color:var(--slate);border:1px solid var(--line)">Reset</button>
     </div>
 
     <div class="out">
@@ -441,11 +443,15 @@ function calc(){
   document.getElementById('bandrows').innerHTML=rows;
 }
 
+var DEF0={budget:3500,accounts:200,months:3,contacts:3,cpm:15.78};
+function resetCalc(){ for(var k in DEF0){ document.getElementById(k).value=DEF0[k]; } calc(); }
 var PLAYS=[{k:'1. In-market by lane',floor:1500,stage:'Aware'},
            {k:'2. Engaged to MQA',floor:2500,stage:'Engaged / MQA'},
            {k:'3. Open-opportunity cover',floor:3000,stage:'Open opp'}];
 var SPLIT=[0.45,0.35,0.20];
 
+var DEF={fb:30000,fm:3,fcpm:15.78,a1:145,r1:30,a2:65,r2:50,a3:25,r3:70,rp:6};
+function resetPlan(){ for(var k in DEF){ document.getElementById(k).value=DEF[k]; } plan(); }
 function fill(){
   var b=n('fb'),mo=Math.max(1,n('fm')),res=n('rp')/100,avail=b*(1-res);
   for(var i=0;i<3;i++){
