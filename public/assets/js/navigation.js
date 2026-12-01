@@ -40,9 +40,9 @@
     const isBuildList = currentPath.includes('build-your-list');
     const isGuideGroup = isRunCampaign || isReadCampaign || isOptimize || isBuildList;
     const isWorkspacesRef = currentPath.includes('workspaces-reference') || currentPath.includes('list-pulls');
-    const isReferenceGroup = isAdvancedReporting || isPlanner;
+    const isReferenceGroup = isAdvancedReporting;
     const isDemandbaseGroup = isPlatformGuide || isOrchestration || isWorkspacesRef || isBuyingGroups
-        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup;
+        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup || isPlanner;
 
     function getBasePath() {
         if (isGuideGroup) return '../../';
@@ -83,6 +83,7 @@
                             <span class="tp-nav-drop-label">Campaigns</span>
                             <a href="${bp}campaign-monitoring/index.html" class="tp-nav-drop-link ${isCampaignMonitoring ? 'active' : ''}">Campaign Monitoring</a>
                             <a href="${bp}best-practices/index.html" class="tp-nav-drop-link ${isBestPractices ? 'active' : ''}">ABM Best Practices</a>
+                            <a href="${bp}account-planner/index.html" class="tp-nav-drop-link ${isPlanner ? 'active' : ''}">Ad Budget Calculator</a>
                             <span class="tp-nav-drop-label">Guides &mdash; step by step</span>
                             <a href="${bp}guides/run-a-campaign/index.html" class="tp-nav-drop-link ${isRunCampaign ? 'active' : ''}">Run a US Journey campaign</a>
                             <a href="${bp}guides/read-your-campaign/index.html" class="tp-nav-drop-link ${isReadCampaign ? 'active' : ''}">Read your campaign</a>
@@ -113,15 +114,7 @@
                     <a href="${bp}tracked-links/index.html" class="tp-nav-link ${isTrackedLinks ? 'active' : ''}" title="How to build tracked campaign links">UTM Generator</a>
                     <a href="${bp}training/index.html" class="tp-nav-link ${isTraining ? 'active' : ''}">Training</a>
 
-                    <div class="tp-nav-group ${isReferenceGroup ? 'active' : ''}">
-                        <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">Budget &amp; Planning
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </button>
-                        <div class="tp-nav-dropdown">
-                            <a href="${bp}account-planner/index.html" class="tp-nav-drop-link ${isPlanner ? 'active' : ''}">Account Planning Calculator</a>
-                            <a href="${bp}advanced-reporting/index.html" class="tp-nav-drop-link ${isAdvancedReporting ? 'active' : ''}">Advanced Reporting</a>
-                        </div>
-                    </div>
+                    <a href="${bp}advanced-reporting/index.html" class="tp-nav-link ${isAdvancedReporting ? 'active' : ''}">Advanced Reporting</a>
                 </div>
 
                 <button class="tp-nav-toggle" aria-label="Menu">
@@ -338,7 +331,7 @@
         'personas':           ['Market', 'Who the buyers are by role and vertical — what they care about and what makes them move. <b>Use before writing to a title.</b>'],
         'global-dashboard':   ['Reporting', 'Find your market, understand the results, and <b>send reporting requests to Ana</b> through one form.'],
         'advanced-reporting': ['Budget & Planning', 'The numbers layer. <b>Every figure carries its object, window and filter</b> — quote it with the basis attached.'],
-        'account-planner':    ['Planning', 'What your budget actually buys. <b>Spend per account predicts lift</b> &mdash; check before you commit, not after.'],
+        'account-planner':    ['Planning', 'Three plays, spend rising by stage. <b>Cut accounts, not the rate</b> &mdash; check the floor before you book, not after.'],
         'training':           ['Training', 'Standing sessions, role tracks and the material behind them. <b>Owned by Demandbase Operations</b> — if you are guessing at a platform question, raise it.'],
         'roi-calculator':     ['Retired', 'Model the business case. <b>Change the inputs</b> — the defaults are illustrative, not our numbers.'],
         'campaign-playbook':  ['Campaigns', 'How to read a campaign after launch. <b>The account is the unit</b>; people are a weighting inside it.'],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account Planning Calculator | ABM Suite</title>
+<title>Ad Budget Calculator | ABM Suite</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/design-system.css">
 <script src="../assets/js/navigation.js"></script>
@@ -139,29 +139,47 @@
   .v-warn{background:var(--warn-bg);border-left:4px solid var(--warn);color:#6b4600}
   .v-bad{background:var(--stop-bg);border-left:4px solid var(--stop);color:#8f0046}
   .bandtbl td.hit{background:var(--warn-bg);font-weight:800}
+
+  .plays{width:100%;border-collapse:collapse;min-width:0}
+  .plays td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .plays tr:last-child td{border-bottom:none}
+  .plays .pn{font-size:13px;font-weight:700;color:var(--black);line-height:1.3}
+  .plays .ps{font-size:11.5px;color:var(--body-gray);font-weight:500}
+  .plays input{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;color:var(--black)}
+  .plays input:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--pink)}
+  .plays th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:800;text-align:left;padding:0 6px 6px;background:none}
+  .ok{color:var(--good);font-weight:700}.lo{color:var(--stop);font-weight:700}
+  .btn{display:inline-block;margin-top:4px;background:var(--slate);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--slate-dark)}
 </style></head><body>
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-kicker"><span></span>Reference &middot; Planning</div>
-    <h1>Account planning calculator</h1>
-    <p class="hero-sub">What to budget for 1:1, 1:Few and 1:Many &mdash; per quarter and per year &mdash; built on what our own spend actually returned in FY26.</p>
-    <p class="hero-meta">Built on FY26 US performance &middot; 13,899 accounts targeted, $59,540 spent</p>
+    <div class="hero-kicker"><span></span>Demandbase &middot; Planning</div>
+    <h1>Ad budget calculator</h1>
+    <p class="hero-sub">Three plays built around lane, stage and buying trigger. Spend per account rises as accounts get closer to a deal. Enter the budget and the accounts, and the calculator tells you what each play buys and whether it clears the floor.</p>
+    <p class="hero-meta">Rates and floors from Demandbase guidance &middot; lift bands from FY26 US results, 13,899 accounts targeted</p>
   </div>
 </div>
 
 <div class="tabs" role="tablist">
-  <button role="tab" aria-selected="true"  onclick="sv(0)">Plan a Quarter</button>
-  <button role="tab" aria-selected="false" onclick="sv(1)">Check a Budget</button>
-  <button role="tab" aria-selected="false" onclick="sv(2)">Benchmarks</button>
+  <button role="tab" aria-selected="true"  onclick="sv(0)">Plan a Flight</button>
+  <button role="tab" aria-selected="false" onclick="sv(1)">Check a Campaign</button>
+  <button role="tab" aria-selected="false" onclick="sv(2)">Benchmarks and Rules</button>
 </div>
 
 <div class="view on" id="vp"><div class="page">
 
   <div class="band">
-    <div class="section-label">Start here</div>
-    <h2>Set the motion, get the budget</h2>
-    <p>Pick how many accounts each motion covers. The calculator sets spend per account at the depth that actually performs, then gives you the quarterly and annual number to take into planning.</p>
+    <div class="section-label">How it works</div>
+    <h2>Fewer accounts, funded properly, spend rising by stage</h2>
+    <p>Capacity is <b>budget divided by rate</b>, not a count of accounts that qualify today. Set the rate per stage, enter how many accounts each play carries, and whatever is left becomes the reserve. If the list does not fit the budget, <b>cut accounts, not the rate</b>.</p>
+    <div class="flow">
+      <div class="fstep"><div class="fn">Play 1</div><h4>In-market by lane</h4><p>Aware accounts with high intent on the lane's keyword sets plus the outsourcing and competitive core.</p></div>
+      <div class="fstep"><div class="fn">Play 2</div><h4>Engaged to Marketing Qualified</h4><p>Moves engaged accounts toward a meeting. Accounts enter and leave on stage change.</p></div>
+      <div class="fstep"><div class="fn">Play 3</div><h4>Open-opportunity cover</h4><p>Air cover across the buying group on accounts with an open opportunity in the same lanes.</p></div>
+      <div class="fstep"><div class="fn">Reserve</div><h4>Moved at day 30</h4><p>Goes to whichever play shows the strongest stage movement in the first month.</p></div>
+    </div>
   </div>
 
   <div class="rule"></div>
@@ -169,76 +187,78 @@
   <div class="calc">
     <div class="panel-in">
       <div class="fld">
-        <label for="p11">1:1 &mdash; named accounts</label>
-        <input type="number" id="p11" value="25" min="0" step="5" oninput="plan()">
-        <p class="hint">Named account, named committee. Executive sponsorship.</p>
+        <label for="fb">Flight budget</label>
+        <input type="number" id="fb" value="30000" min="0" step="500" oninput="plan()">
+        <p class="hint">Total Demandbase display budget for the flight.</p>
       </div>
       <div class="fld">
-        <label for="pfew">1:Few &mdash; clusters</label>
-        <input type="number" id="pfew" value="150" min="0" step="25" oninput="plan()">
-        <p class="hint">Sub-vertical or account cluster sharing one story.</p>
+        <label for="fm">Flight length (months)</label>
+        <input type="number" id="fm" value="3" min="1" max="12" step="1" oninput="plan()">
+        <p class="hint">Three months buys stage movement and meetings, not closed deals.</p>
       </div>
       <div class="fld">
-        <label for="pmany">1:Many &mdash; vertical or LOB</label>
-        <input type="number" id="pmany" value="500" min="0" step="100" oninput="plan()">
-        <p class="hint">Broad awareness across a vertical or service line. <b>Runs on a half-year flight</b> at $7,500 &mdash; these need time to bake.</p>
+        <label for="fcpm">CPM</label>
+        <input type="number" id="fcpm" value="15.78" min="1" step="0.01" oninput="plan()">
+        <p class="hint">FY26 blended $15.78, US $15.66. Demandbase's public calculator lists $9.60 to $18.00.</p>
       </div>
-      <div class="fld">
-        <label for="pmanybudget">1:Many budget per half</label>
-        <input type="number" id="pmanybudget" value="7500" min="0" step="500" oninput="plan()">
-        <p class="hint">Six months, twice a year. Holds the efficient band up to about 500 accounts.</p>
-      </div>
-      <div class="fld">
-        <label for="depth">Depth</label>
-        <select id="depth" onchange="plan()">
-          <option value="eff" selected>Efficient &mdash; best cost per account moved</option>
-          <option value="deep">Deep &mdash; higher lift, higher cost</option>
-          <option value="lean">Lean &mdash; stretch the budget</option>
-        </select>
-        <p class="hint">Efficient targets the $15&ndash;40 band, where FY26 returned 36.7% lift at the best cost per account moved.</p>
+      <table class="plays">
+        <thead><tr><th>Play</th><th style="width:74px">Accounts</th><th style="width:74px">$/acct/mo</th></tr></thead>
+        <tbody>
+          <tr><td><div class="pn">1. In-market by lane</div><div class="ps">Aware</div></td><td><input type="number" id="a1" value="145" min="0" step="5" oninput="plan()"></td><td><input type="number" id="r1" value="30" min="1" step="5" oninput="plan()"></td></tr>
+          <tr><td><div class="pn">2. Engaged to MQA</div><div class="ps">Engaged, Marketing Qualified</div></td><td><input type="number" id="a2" value="65" min="0" step="5" oninput="plan()"></td><td><input type="number" id="r2" value="50" min="1" step="5" oninput="plan()"></td></tr>
+          <tr><td><div class="pn">3. Open-opportunity cover</div><div class="ps">Open opportunity</div></td><td><input type="number" id="a3" value="25" min="0" step="5" oninput="plan()"></td><td><input type="number" id="r3" value="70" min="1" step="5" oninput="plan()"></td></tr>
+        </tbody>
+      </table>
+      <div class="fld" style="margin-top:16px">
+        <label for="rp">Target reserve</label>
+        <input type="number" id="rp" value="6" min="0" max="30" step="1" oninput="plan()">
+        <p class="hint">Percent held back for the day-30 move.</p>
+        <button class="btn" type="button" onclick="fill()">Size accounts to the budget</button>
+        <p class="hint">Keeps your rates, holds the reserve, and splits the rest about 45 / 35 / 20 across the three plays.</p>
       </div>
     </div>
 
     <div class="out">
       <div class="big">
-        <div class="lab">Annual budget</div>
-        <div class="v" id="p-qtr"><em>&mdash;</em></div>
-        <p class="sub" id="p-yr">&nbsp;</p>
+        <div class="lab">Accounts funded</div>
+        <div class="v" id="p-acc"><em>&mdash;</em></div>
+        <p class="sub" id="p-sub">&nbsp;</p>
       </div>
 
       <div class="tbl-wrap"><table>
-        <thead><tr><th>Motion</th><th>Cadence</th><th>Accounts</th><th>$/account</th><th>Per flight</th><th>Per year</th><th>Expected to move</th></tr></thead>
+        <thead><tr><th>Play</th><th>Accounts</th><th>$/acct/mo</th><th>Flight spend</th><th>Share</th><th>Impr/acct/mo</th><th>Stage floor</th><th>FY26 lift</th></tr></thead>
         <tbody id="p-rows"></tbody>
-        <tfoot><tr style="border-top:2px solid var(--slate)"><td class="k"><b>Total</b></td><td></td><td id="p-t-acct"></td><td></td><td></td><td id="p-t-yr"></td><td id="p-t-moved"></td></tr></tfoot>
+        <tfoot><tr style="border-top:2px solid var(--slate)"><td class="k"><b>Total</b></td><td id="t-acc"></td><td></td><td id="t-sp"></td><td id="t-sh"></td><td></td><td></td><td></td></tr></tfoot>
       </table></div>
-      <p class="src">Spend per account is set at the depth band that produced the stated lift in FY26 &middot; CPM $15.78</p>
+      <p class="src">Impressions = rate &divide; CPM &times; 1,000 &middot; floors per account per month from Demandbase guidance &middot; lift bands are observed FY26 outcomes by spend per account over the flight</p>
 
       <div class="verdict v-good" id="p-verdict">&nbsp;</div>
 
       <div class="mets">
-        <div class="met"><div class="l">Blended cost per account moved</div><div class="n" id="p-cpm">&mdash;</div><div class="d">FY26 actual was $11.14</div></div>
-        <div class="met"><div class="l">Accounts covered</div><div class="n" id="p-cov">&mdash;</div><div class="d">of 10,155 in T2&ndash;T5</div></div>
-        <div class="met"><div class="l">Share of universe</div><div class="n" id="p-share">&mdash;</div><div class="d">how much of the book you touch</div></div>
+        <div class="met"><div class="l">Reserve</div><div class="n" id="m-res">&mdash;</div><div class="d" id="m-res-d">&nbsp;</div></div>
+        <div class="met"><div class="l">Highest CPM that clears every floor</div><div class="n" id="m-cpm">&mdash;</div><div class="d">ask Demandbase for the CPM in writing</div></div>
+        <div class="met"><div class="l">Monthly run rate</div><div class="n" id="m-mo">&mdash;</div><div class="d">plays only, before the reserve</div></div>
       </div>
     </div>
   </div>
 
   <div class="rule"></div>
 
-  <div class="section-label">Sanity check</div>
-  <h2>Our current floors, and what they actually buy</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Motion</th><th>Floor</th><th>At this many accounts</th><th>$/account</th><th>Lands in</th></tr></thead>
-    <tbody>
-      <tr><td class="k">1:1</td><td>$5,000</td><td>10</td><td>$500.00</td><td><span class="pill g">59.0% band</span> comfortable</td></tr>
-      <tr><td class="k">1:Few</td><td>$3,500</td><td>75</td><td>$46.67</td><td><span class="pill g">45.0% band</span> comfortable</td></tr>
-      <tr><td class="k">1:Many</td><td>$2,000 <span style="color:var(--body-gray)">(old, quarterly)</span></td><td>500</td><td>$4.00</td><td><span class="pill r">16.9% band</span> below where it works</td></tr>
-      <tr><td class="k">1:Many</td><td><b>$7,500 per half</b></td><td>500</td><td><b>$15.00</b></td><td><span class="pill g">36.7% band</span> and six months to bake</td></tr>
-    </tbody>
-  </table></div>
-  <div class="callout stop" style="margin-top:14px">
-    <p><b>The old 1:Many floor was set too low for the account counts people actually run.</b> $2,000 across 500 accounts is $4 each &mdash; the band where only 16.9% of accounts moved in FY26. It clears the minimum on paper and underdelivers in practice.</p>
-    <p><b>The fix is $7,500 over six months.</b> Same 500 accounts at $15 each, which holds the 36.7% band, and the longer flight gives the audience time to mature. On HRO the identical creative ran 0.025% for its first 35 days and 0.042% for the next 28 &mdash; a 1.67x improvement with nothing changed except time. A quarter barely clears the ramp.</p>
+  <div class="section-label">Why three plays</div>
+  <h2>Lanes replace 1:1, 1:Few and 1:Many as budget lines</h2>
+  <div class="grid2">
+    <div class="callout">
+      <p><b>Outsourcing is bought on a trigger, not a demo.</b> A contract coming up for renewal, vendor consolidation, a cost mandate, a new operations or CX leader, a merger. Target by buying trigger and intent inside a lane. Broad awareness across the whole universe is not affordable at this budget.</p>
+    </div>
+    <div class="callout">
+      <p><b>A lane is vertical by service line by segment.</b> Enterprise is Tier 1A and Tier 1; Mid-Market is Tier 2 and Tier 3, on the Salesforce 2026 tier. Two or three lanes per flight. Lanes are 1:Few by design; true 1:1 work sits in Play 3 and the sales plays.</p>
+    </div>
+    <div class="callout warn">
+      <p><b>Six thin cells read as nothing.</b> A play spending a few hundred dollars a month cannot produce a readable result. Fewer plays, each funded to its floor, gives a result you can act on at day 30.</p>
+    </div>
+    <div class="callout">
+      <p><b>A lane without stage content does not launch.</b> Content owners confirm the assets per lane first: a point of view for Aware, client outcome stories and webinars for Engaged, a transition and risk playbook and reference clients for Marketing Qualified.</p>
+    </div>
   </div>
 </div></div>
 
@@ -248,7 +268,7 @@
       <div class="fld">
         <label for="budget">Budget</label>
         <input type="number" id="budget" value="3500" min="100" step="100" oninput="calc()">
-        <p class="hint">Floors: 1:1 $5,000 &middot; 1:few $3,500 &middot; 1:many $2,000</p>
+        <p class="hint">Stage rates: Play 1 $30, Play 2 $50, Play 3 $70 per account per month.</p>
       </div>
       <div class="fld">
         <label for="accounts">Accounts targeted</label>
@@ -281,7 +301,7 @@
 
       <div class="mets">
         <div class="met"><div class="l">Spend per account</div><div class="n" id="o-spa">&mdash;</div><div class="d" id="o-spa-d">&nbsp;</div></div>
-        <div class="met"><div class="l">Impressions per account</div><div class="n" id="o-ipa">&mdash;</div><div class="d" id="o-ipa-d">&nbsp;</div></div>
+        <div class="met"><div class="l">Impressions per account per month</div><div class="n" id="o-ipa">&mdash;</div><div class="d" id="o-ipa-d">&nbsp;</div></div>
         <div class="met"><div class="l">Expected lift rate</div><div class="n" id="o-lift">&mdash;</div><div class="d">observed at this depth</div></div>
       </div>
 
@@ -314,6 +334,19 @@
   </div>
 
   <div class="rule"></div>
+  <div class="section-label">Demandbase guidance</div>
+  <h2>Rate and frequency by stage, per account per month</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Stage</th><th>Our play</th><th>Budget per account</th><th>Impressions per account</th><th>Our rate</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Awareness</td><td>1. In-market by lane</td><td>$35&ndash;50</td><td>1,500&ndash;2,500</td><td>$30, low end</td></tr>
+      <tr><td class="k">Pipeline</td><td>2. Engaged to Marketing Qualified</td><td>$35&ndash;75</td><td>2,500&ndash;3,000</td><td>$50</td></tr>
+      <tr><td class="k">Late stage</td><td>3. Open-opportunity cover</td><td>$60&ndash;75</td><td>3,000&ndash;4,000</td><td>$70</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Source: <b>Demandbase Help Center</b> advertising guidance. Creative refresh every 4&ndash;5 weeks; frequency cap 5&ndash;10 per person per day.</p>
+
+  <div class="rule"></div>
   <div class="section-label">The observed curve</div>
   <h2>What each depth actually returned</h2>
   <div class="tbl-wrap"><table>
@@ -331,9 +364,20 @@
   <div class="callout" style="margin-top:18px">
     <p><b>Read the trade-off honestly.</b> Concentrating raises the lift <i>rate</i> but shrinks the base. Going deeper does not automatically move more accounts &mdash; it moves a higher share of fewer accounts. The calculator shows both numbers so you can pick deliberately instead of by accident.</p>
   </div>
-
-  <div class="callout w" style="margin-top:14px">
+  <div class="callout warn" style="margin-top:14px">
     <p><b>What this does not tell you.</b> Lift is an engagement signal, not pipeline. A moved account is one showing more activity after the campaign than before &mdash; it is not a lead, an opportunity or revenue. And a moved Tier 2 account is worth more than a moved Tier 5, which a headcount cannot capture.</p>
+  </div>
+
+  <div class="rule"></div>
+  <div class="section-label">Rules for every flight</div>
+  <h2>Build, hand off and measure the same way</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div><h4>Dynamic lists, scored US universe only</h4><p>Accounts move between plays on stage change with no one re-pulling lists. Stages are Aware, Engaged and Marketing Qualified as defined in the US Journey.</p></div></div>
+    <div class="step"><div class="n">02</div><div><h4>Lane keyword sets plus the core</h4><p>Buying-signal keywords for the lane plus the horizontal CX and competitive core. No sets borrowed from another lane.</p></div></div>
+    <div class="step"><div class="n">03</div><div><h4>LinkedIn pairing per the playbook</h4><p>Net-new goal: target the account list, exclude all known people. Registration goal: add known buying-group contacts, exclude only those already registered.</p></div></div>
+    <div class="step"><div class="n">04</div><div><h4>Automatic hand-off</h4><p>A new Marketing Qualified account alerts its SDR lane (Enterprise or Mid-Market) and shows up in the matching Demandbase One for Sales play. No manual review step.</p></div></div>
+    <div class="step"><div class="n">05</div><div><h4>Campaign hygiene</h4><p>US label on every campaign, charged to the TP USA ad plan, named to the three-tier campaign hierarchy, standard UTMs, no required phone field on any form.</p></div></div>
+    <div class="step"><div class="n">06</div><div><h4>Measure against a baseline</h4><p>Save a day-0 baseline for each play list and a month-end export. Report stage movement by play, Marketing Qualified accounts accepted by an SDR lane, and meetings. Pipeline is <b>ad exposure associated with pipeline</b>, never pipeline generated by advertising. Display and LinkedIn spend stay separate.</p></div></div>
   </div>
 
   <div class="rule"></div>
@@ -354,22 +398,23 @@ var BANDS=[{lo:0,hi:1,lift:7.2,lab:'Under $1'},{lo:1,hi:5,lift:16.9,lab:'$1-5'},
 var IMPR=[21,157,546,1428,3924,11470];
 function n(id){return parseFloat(document.getElementById(id).value)||0;}
 function fm(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function liftFor(spa){return spa<1?7.2:spa<5?16.9:spa<15?25.8:spa<40?36.7:spa<100?45.0:59.0;}
+
 function calc(){
   var b=n('budget'),a=n('accounts'),mo=n('months'),c=n('contacts'),cpm=n('cpm');
-  if(a<1||cpm<=0){return;}
-  var spa=b/a, impr=(b/cpm*1000)/a, bi=0;
+  if(a<1||cpm<=0||mo<1){return;}
+  var spa=b/a, impr=(b/cpm*1000)/a, imo=impr/mo, bi=0;
   for(var i=0;i<BANDS.length;i++){ if(spa>=BANDS[i].lo&&spa<BANDS[i].hi){bi=i;break;} }
   var lift=BANDS[bi].lift, moved=Math.round(a*lift/100), reached=Math.round(a*0.709);
   var people=Math.round(a*c), cpMoved=moved>0?b/moved:0;
-  var perWk=impr/(mo*4.33);
 
   document.getElementById('o-moved').innerHTML='<em>'+fm(moved)+'</em>';
   document.getElementById('o-moved-sub').textContent=
-    'of '+fm(a)+' targeted, at $'+fm(spa,2)+' per account. Lift is an engagement signal, not pipeline.';
+    'of '+fm(a)+' targeted, at $'+fm(spa,2)+' per account over the flight ($'+fm(spa/mo,2)+' a month). Lift is an engagement signal, not pipeline.';
   document.getElementById('o-spa').textContent='$'+fm(spa,2);
   document.getElementById('o-spa-d').textContent=BANDS[bi].lab+' band';
-  document.getElementById('o-ipa').textContent=fm(impr);
-  document.getElementById('o-ipa-d').textContent=fm(perWk)+' per week over '+mo+' month'+(mo>1?'s':'');
+  document.getElementById('o-ipa').textContent=fm(imo);
+  document.getElementById('o-ipa-d').textContent=(imo>=1500?'clears':'under')+' the 1,500 awareness floor';
   document.getElementById('o-lift').textContent=lift.toFixed(1)+'%';
   document.getElementById('o-cpm-moved').textContent=moved>0?'$'+fm(cpMoved,2):'--';
   document.getElementById('o-reached').textContent=fm(reached);
@@ -381,9 +426,10 @@ function calc(){
   if(spa<1){cls='v-bad';msg='<b>This will not work.</b> Under $1 per account buys about 21 impressions across a whole flight. Cut the list or raise the budget &mdash; at this depth only 7.2% of accounts moved in FY26.';}
   else if(spa<5){cls='v-warn';msg='<b>Thin.</b> You are in the band where 16.9% of accounts moved. It will deliver, but most of the list will barely register the campaign. Consider fewer accounts.';}
   else if(spa<15){cls='v-warn';msg='<b>Workable, not strong.</b> 25.8% lift at this depth. Fine for broad awareness; too thin if this list needs to produce conversations.';}
-  else if(spa<40){cls='v-good';msg='<b>This is the efficient zone.</b> 36.7% lift, and cost per account moved stays reasonable. Most campaigns should aim here.';}
-  else{cls='v-good';msg='<b>Deep and concentrated.</b> High lift rate, but you are paying a premium per account moved. Justified for named accounts and 1:1 &mdash; expensive for broad plays.';}
-  if(c>0&&people<300){msg+=' <b>And with '+fm(people)+' people, a LinkedIn person audience will not serve</b> &mdash; the floor is 300 matched members.';}
+  else if(spa<40){cls='v-good';msg='<b>This is the efficient zone.</b> 36.7% lift, and cost per account moved stays reasonable.';}
+  else{cls='v-good';msg='<b>Deep and concentrated.</b> High lift rate at a premium per account moved. Right for Engaged, Marketing Qualified and open-opportunity accounts; expensive for broad plays.';}
+  if(imo<1500){msg+=' <b>Below the 1,500 impressions a month floor</b> &mdash; cut accounts until each one gets at least that.';if(cls==='v-good')cls='v-warn';}
+  if(c>0&&people<300){msg+=' <b>With '+fm(people)+' people, a LinkedIn person audience will not serve</b> &mdash; the floor is 300 matched members.';}
   if(c===0){msg+=' <b>No contacts on this list</b> &mdash; account-based targeting only, no person audience and no names for Sales.';}
   v.className='verdict '+cls; v.innerHTML=msg;
 
@@ -394,53 +440,65 @@ function calc(){
   }
   document.getElementById('bandrows').innerHTML=rows;
 }
+
+var PLAYS=[{k:'1. In-market by lane',floor:1500,stage:'Aware'},
+           {k:'2. Engaged to MQA',floor:2500,stage:'Engaged / MQA'},
+           {k:'3. Open-opportunity cover',floor:3000,stage:'Open opp'}];
+var SPLIT=[0.45,0.35,0.20];
+
+function fill(){
+  var b=n('fb'),mo=Math.max(1,n('fm')),res=n('rp')/100,avail=b*(1-res);
+  for(var i=0;i<3;i++){
+    var r=n('r'+(i+1)); if(r<=0) continue;
+    document.getElementById('a'+(i+1)).value=Math.max(0,Math.floor(avail*SPLIT[i]/(r*mo)/5)*5);
+  }
+  plan();
+}
+
+function plan(){
+  var b=n('fb'),mo=n('fm'),cpm=n('fcpm');
+  if(mo<1||cpm<=0) return;
+  var rows='',tot=0,acc=0,run=0,minCpm=1e9,under=[],thin=[],rates=[];
+  PLAYS.forEach(function(p,i){
+    var a=n('a'+(i+1)), r=n('r'+(i+1)); rates.push(r);
+    var sp=a*r*mo, imo=r/cpm*1000, lf=liftFor(r*mo), cl=r/p.floor*1000;
+    if(a>0){ minCpm=Math.min(minCpm,cl); if(imo<p.floor) under.push(p.k); if(sp<2000) thin.push(p.k); }
+    tot+=sp; acc+=a; run+=a*r;
+    rows+='<tr><td class="k">'+p.k+'<div style="font-weight:500;color:var(--body-gray);font-size:12px">'+p.stage+'</div></td><td>'+fm(a)+'</td><td>$'+fm(r)+'</td><td><b>$'+fm(sp)+'</b></td><td id="sh'+i+'"></td><td><span class="'+(imo>=p.floor?'ok':'lo')+'">'+fm(imo)+'</span></td><td>'+fm(p.floor)+'</td><td>'+(a>0?fm(Math.round(a*lf/100))+' <span style="color:var(--body-gray)">('+lf.toFixed(1)+'%)</span>':'&mdash;')+'</td></tr>';
+  });
+  var res=b-tot;
+  rows+='<tr><td class="k">Reserve<div style="font-weight:500;color:var(--body-gray);font-size:12px">Moved at day 30</div></td><td></td><td></td><td><b'+(res<0?' class="lo"':'')+'>$'+fm(res)+'</b></td><td id="sh3"></td><td></td><td></td><td></td></tr>';
+  document.getElementById('p-rows').innerHTML=rows;
+  PLAYS.forEach(function(p,i){ var sp=n('a'+(i+1))*n('r'+(i+1))*mo; document.getElementById('sh'+i).textContent=b>0?Math.round(sp/b*100)+'%':'--'; });
+  document.getElementById('sh3').textContent=b>0?Math.round(res/b*100)+'%':'--';
+  document.getElementById('t-acc').innerHTML='<b>'+fm(acc)+'</b>';
+  document.getElementById('t-sp').innerHTML='<b>$'+fm(b)+'</b>';
+  document.getElementById('t-sh').innerHTML='<b>100%</b>';
+
+  document.getElementById('p-acc').innerHTML='<em>'+fm(acc)+'</em>';
+  document.getElementById('p-sub').textContent='across three plays for '+mo+' month'+(mo>1?'s':'')+'. Plays spend $'+fm(tot)+' of $'+fm(b)+'; $'+fm(res)+' held in reserve.';
+  document.getElementById('m-res').textContent='$'+fm(res);
+  document.getElementById('m-res-d').textContent=b>0?(res/b*100).toFixed(1)+'% of the flight budget':'';
+  document.getElementById('m-cpm').textContent=minCpm<1e9?'$'+fm(minCpm,2):'--';
+  document.getElementById('m-mo').textContent='$'+fm(run);
+
+  var v=document.getElementById('p-verdict'),m='',c='v-good',resPct=b>0?res/b*100:0;
+  if(acc===0){m='Enter accounts for at least one play.';c='v-warn';}
+  else if(res<0){m='<b>Over budget by $'+fm(-res)+'.</b> Cut accounts, starting with Play 1. Keep the rates; a thinner rate puts every account under the floor.';c='v-bad';}
+  else if(under.length){m='<b>Under the frequency floor:</b> '+under.join(', ')+'. At a $'+fm(cpm,2)+' CPM the rate does not buy enough impressions a month. Raise the rate and cut accounts, or confirm a lower CPM with Demandbase.';c='v-bad';}
+  else if(!(rates[0]<rates[1]&&rates[1]<rates[2])){m='<b>Spend should rise by stage.</b> Set Play 1 below Play 2 and Play 2 below Play 3, so accounts closer to a deal get more frequency.';c='v-warn';}
+  else if(thin.length){m='<b>Too thin to read:</b> '+thin.join(', ')+' spends under $2,000 for the flight. Fold it into another play or fund it properly.';c='v-warn';}
+  else if(resPct>15){m='<b>'+resPct.toFixed(0)+'% is sitting in reserve.</b> Add accounts, or use <i>Size accounts to the budget</i>.';c='v-warn';}
+  else{m='<b>This plan clears every floor.</b> '+fm(acc)+' accounts, spend rising by stage, $'+fm(res)+' held for the day-30 move. Pull live list sizes at build and adjust accounts, not rate.';}
+  if(n('r1')<35&&acc>0&&c!=='v-bad'){m+=' Play 1 at $'+fm(n('r1'))+' sits under Demandbase&rsquo;s $35 low end for awareness; it works only while the CPM holds.';}
+  v.className='verdict '+c; v.innerHTML=m;
+}
+
 var VIEWS=['vp','v0','v2'];
 function sv(i){
   document.querySelectorAll('.tabs button').forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
   VIEWS.forEach(function(id,k){var e=document.getElementById(id); if(e) e.className='view'+(k===i?' on':'');});
   window.scrollTo({top:0,behavior:'smooth'});
-}
-
-var DEPTH={eff:{'1:1':150,'1:Few':35},deep:{'1:1':200,'1:Few':50},lean:{'1:1':100,'1:Few':20}};
-function liftFor(spa){return spa<1?7.2:spa<5?16.9:spa<15?25.8:spa<40?36.7:spa<100?45.0:59.0;}
-function plan(){
-  var d=DEPTH[document.getElementById('depth').value];
-  var n11=n('p11'), nfew=n('pfew'), nmany=n('pmany'), bmany=n('pmanybudget');
-  var rows='', yr=0, ta=0, tm=0;
-
-  // quarterly motions
-  [['1:1',n11,d['1:1']],['1:Few',nfew,d['1:Few']]].forEach(function(r){
-    var k=r[0],acc=r[1],spa=r[2];
-    if(acc<=0) return;
-    var q=acc*spa, lf=liftFor(spa), mv=Math.round(acc*lf/100);
-    yr+=q*4; ta+=acc; tm+=mv*4;
-    rows+='<tr><td class="k">'+k+'</td><td>Quarterly</td><td>'+fm(acc)+'</td><td>$'+fm(spa)+'</td><td><b>$'+fm(q)+'</b></td><td>$'+fm(q*4)+'</td><td>'+fm(mv)+' <span style="color:var(--body-gray)">('+lf.toFixed(1)+'%)</span></td></tr>';
-  });
-
-  // 1:Many — half-year
-  if(nmany>0 && bmany>0){
-    var spaM=bmany/nmany, lfM=liftFor(spaM), mvM=Math.round(nmany*lfM/100);
-    yr+=bmany*2; ta+=nmany; tm+=mvM*2;
-    rows+='<tr><td class="k">1:Many</td><td><b>Half-year</b></td><td>'+fm(nmany)+'</td><td>$'+fm(spaM,2)+'</td><td><b>$'+fm(bmany)+'</b></td><td>$'+fm(bmany*2)+'</td><td>'+fm(mvM)+' <span style="color:var(--body-gray)">('+lfM.toFixed(1)+'%)</span></td></tr>';
-  }
-
-  document.getElementById('p-rows').innerHTML=rows||'<tr><td colspan="7" style="color:var(--body-gray)">Enter account counts to build a plan.</td></tr>';
-  document.getElementById('p-qtr').innerHTML='<em>$'+fm(yr)+'</em>';
-  document.getElementById('p-yr').textContent='Across '+fm(ta)+' accounts. 1:1 and 1:Few run quarterly; 1:Many runs twice a year on six-month flights. Expect roughly '+fm(tm)+' account moves over the year.';
-  document.getElementById('p-t-acct').innerHTML='<b>'+fm(ta)+'</b>';
-  document.getElementById('p-t-yr').innerHTML='<b>$'+fm(yr)+'</b>';
-  document.getElementById('p-t-moved').innerHTML='<b>'+fm(tm)+'</b>';
-  document.getElementById('p-cpm').textContent=tm>0?'$'+fm(yr/tm,2):'--';
-  document.getElementById('p-cov').textContent=fm(ta);
-  document.getElementById('p-share').textContent=(ta/10155*100).toFixed(1)+'%';
-
-  var v=document.getElementById('p-verdict'),m='';
-  var spaM2=nmany>0?bmany/nmany:0;
-  if(yr===0){m='Enter account counts to build a plan.';v.className='verdict v-warn';}
-  else if(spaM2>0 && spaM2<5){m='<b>1:Many is spread too thin.</b> $'+fm(spaM2,2)+' per account over six months lands in the band where only 16.9% of accounts moved. Cut the list or raise the budget &mdash; around $15 per account holds the efficient band.';v.className='verdict v-bad';}
-  else if(yr/tm>40){m='<b>Expensive per outcome.</b> $'+fm(yr/tm,2)+' per account moved against an FY26 blended actual of $11.14. That is the price of concentration &mdash; defensible for named accounts, hard to justify across a broad program.';v.className='verdict v-warn';}
-  else{m='<b>This plan is fundable and defensible.</b> $'+fm(yr/tm,2)+' per account moved, covering '+(ta/10155*100).toFixed(1)+'% of the T2&ndash;T5 universe. Every rate here is an observed FY26 outcome, not a projection.';v.className='verdict v-good';}
-  v.innerHTML=m;
 }
 plan();
 calc();
