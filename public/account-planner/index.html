@@ -151,6 +151,65 @@
   .ok{color:var(--good);font-weight:700}.lo{color:var(--stop);font-weight:700}
   .btn{display:inline-block;margin-top:4px;background:var(--slate);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .btn:hover{background:var(--slate-dark)}
+
+  .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px}
+  @media(max-width:980px){.pcards{grid-template-columns:1fr}}
+  .pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .pc-h{padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .pc-h .nm{font-size:16px;font-weight:800;line-height:1.25}
+  .pc-h .st{font-size:11.5px;color:#dfe1ea;margin-top:2px}
+  .pc-h .pc-r{text-align:right;white-space:nowrap}
+  .pc-h .pct{font-size:18px;font-weight:800;color:var(--pink-text)}
+  .pc-h .tot{font-size:13px;font-weight:600}
+  .pc-b{padding:16px 20px 20px;flex:1}
+  .pc-box{background:#f6f7f9;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+  .pc-box b{color:var(--slate)}
+  .pc-b h5{font-size:13px;font-weight:800;color:var(--black);margin:10px 0 3px}
+  .pc-b p,.pc-b li{font-size:13px;color:var(--body-gray);line-height:1.5}
+  .pc-b ul{margin:4px 0 0 18px}
+  .pc-res{font-size:13px;color:var(--body-gray);margin:0 0 6px}
+  .pc-res b{color:var(--black)}
+
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 6px}
+  @media(max-width:980px){.charts{grid-template-columns:1fr}}
+  .chart{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+  .chart h4{font-size:14px;font-weight:800;color:var(--black);margin-bottom:2px}
+  .chart .cs{font-size:12.5px;color:var(--body-gray);margin-bottom:14px}
+  .sbar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:#f1f2f5}
+  .sbar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff;border-right:2px solid #fff;white-space:nowrap;overflow:hidden;cursor:default}
+  .sbar div:last-child{border-right:none}
+  .leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--dark-gray)}
+  .leg span.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:middle}
+  .leg b{color:var(--black)}
+  .vrow{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin-bottom:12px;font-size:12.5px}
+  .vrow .vl{font-weight:700;color:var(--black);line-height:1.25}
+  .vtrack{position:relative;height:18px;background:#f1f2f5;border-radius:4px}
+  .vfill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+  .vmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--black)}
+  .vrow .vv{font-weight:700;color:var(--black);text-align:right}
+  .vrow .vv small{display:block;font-weight:600;font-size:11px}
+  .vkey{font-size:11.5px;color:var(--body-gray);margin-top:4px}
+  .vkey i{display:inline-block;width:2px;height:12px;background:var(--black);vertical-align:middle;margin:0 6px 0 0}
+
+  .fun{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .fun-h{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;background:#fafbfc;border-bottom:1px solid var(--line)}
+  .fun-h div{padding:12px 20px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .fun-r{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;align-items:center;border-bottom:1px dashed var(--line)}
+  .fun-r:last-child{border-bottom:none}
+  .fun-c{padding:16px 20px}
+  .fun-c h5{font-size:13.5px;font-weight:800;margin-bottom:4px}
+  .fun-c p{font-size:13px;color:var(--body-gray);line-height:1.5}
+  .fun-c p b{color:var(--dark-gray)}
+  .fun-s{display:flex;justify-content:center;padding:10px 0}
+  .fun-s div{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+  .fun-s div b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .fun-s div span{font-size:11px;opacity:.85}
+  .band-scale{position:relative;height:12px;background:#f1f2f5;border-radius:3px;margin:8px 0 4px}
+  .band-scale .bn2{position:absolute;top:0;bottom:0;border-radius:3px;opacity:.35}
+  .band-scale .you{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--black);border-radius:2px}
+  .band-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--body-gray)}
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;margin-top:6px}
+  .chip.in{background:var(--good-bg);color:var(--good)}.chip.out{background:var(--warn-bg);color:var(--warn)}
 </style></head><body>
 
 <div class="hero">
@@ -180,6 +239,29 @@
       <div class="fstep"><div class="fn">Play 2</div><h4>Engaged to Marketing Qualified</h4><p>Moves engaged accounts toward a meeting. Accounts enter and leave on stage change.</p></div>
       <div class="fstep"><div class="fn">Play 3</div><h4>Open-opportunity cover</h4><p>Air cover across the buying group on accounts with an open opportunity in the same lanes.</p></div>
       <div class="fstep"><div class="fn">Reserve</div><h4>Moved at day 30</h4><p>Goes to whichever play shows the strongest stage movement in the first month.</p></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="section-label">Your plan at a glance</div>
+  <h2 id="pc-title">Suggested spend</h2>
+  <p class="section-intro">Updates as you change the numbers below.</p>
+  <div class="pcards" id="p-cards"></div>
+  <p class="pc-res" id="pc-res"></p>
+
+  <div class="charts">
+    <div class="chart">
+      <h4>Where the money goes</h4>
+      <p class="cs">Share of the flight budget by play. Hover a segment for the dollars.</p>
+      <div class="sbar" id="ch-split"></div>
+      <div class="leg" id="ch-leg"></div>
+    </div>
+    <div class="chart">
+      <h4>Views per account each month</h4>
+      <p class="cs">What each play's rate buys at your CPM, against Demandbase's minimum for that stage.</p>
+      <div id="ch-views"></div>
+      <p class="vkey"><i></i>Demandbase minimum for the stage</p>
     </div>
   </div>
 
@@ -243,6 +325,17 @@
       </div>
     </div>
   </div>
+
+  <div class="rule"></div>
+
+  <div class="section-label">Content and spend by stage</div>
+  <h2>The right message and the right spend at each stage</h2>
+  <p class="section-intro">Spend per account rises as an account gets closer to a deal, and the content changes with it. The bar on the right shows Demandbase's range for each stage and where your rate sits.</p>
+  <div class="fun">
+    <div class="fun-h"><div>What we show them</div><div style="text-align:center">Stage</div><div>Spend per account, per month</div></div>
+    <div id="funnel"></div>
+  </div>
+  <p class="src">Spend ranges: <b>Demandbase plan, Nov 17, page 7</b>. Content: TP services content map, proposed; owners confirm assets per lane. Ads are bought by impressions; these ranges are planning guidelines.</p>
 
   <div class="rule"></div>
 
@@ -497,10 +590,82 @@ function plan(){
   else if(thin.length){m='<b>Too thin to read:</b> '+thin.join(', ')+' spends under $2,000 for the flight. Fold it into another play or fund it properly.';c='v-warn';}
   else if(resPct>15){m='<b>'+resPct.toFixed(0)+'% is sitting in reserve.</b> Add accounts, or use <i>Size accounts to the budget</i>.';c='v-warn';}
   else{m='<b>This plan clears every floor.</b> '+fm(acc)+' accounts, spend rising by stage, $'+fm(res)+' held for the day-30 move. Pull live list sizes at build and adjust accounts, not rate.';}
-  if(n('r1')<35&&acc>0&&c!=='v-bad'){m+=' Play 1 at $'+fm(n('r1'))+' sits under Demandbase&rsquo;s $35 low end for awareness; it works only while the CPM holds.';}
+  if(n('r1')<=30&&acc>0&&c!=='v-bad'){m+=' Play 1 at $'+fm(n('r1'))+' is at the low end of Demandbase&rsquo;s $30 to $50 awareness range; it works only while the CPM holds.';}
   v.className='verdict '+c; v.innerHTML=m;
+  cards();
+  charts();
 }
 
+
+var CARD=[{h:'#6b7196',tag:'Top of funnel',goal:'Reach in-market accounts in the lane, introduce the problem we solve, and test the message.',
+  kpi:['70% or more of the list reached; 40% visit the site','Click-through 0.05% to 0.07%','Accounts move from Aware to Engaged'],
+  steps:['Aware stage accounts in the scored US universe','High intent on the lane\'s keyword sets plus the outsourcing and competitive core','Tighten with Qualification Score or Pipeline Predict if the list is long']},
+ {h:'#2e3150',tag:'Middle of funnel',goal:'Retarget engaged accounts with client stories and webinars, and move them toward a meeting.',
+  kpi:['Accounts move from Engaged to Marketing Qualified','New Marketing Qualified accounts accepted by an SDR lane','Registrations and diagnostic requests; lift of 25% to 45%'],
+  steps:['Engaged and Marketing Qualified stage accounts','Dynamic list, so accounts move in and out on stage change','Push engaged accounts to LinkedIn as a matched audience']},
+ {h:'#c2005f',tag:'Late stage',goal:'Keep the buying group seeing us while sales works the deal: references, transition plan, analyst standing.',
+  kpi:['Meetings and TIEC visits from these accounts','Opportunities move a stage','Pipeline from accounts that saw the ads (associated, not generated)'],
+  steps:['Accounts with an open opportunity in the same lanes','Known buying-group contacts on the LinkedIn side','Confirm which opportunity stages qualify with sales']}];
+function cards(){
+  var b=n('fb'),mo=n('fm'),cpm=n('fcpm'),html='',tot=0;
+  PLAYS.forEach(function(p,i){
+    var a=n('a'+(i+1)),r=n('r'+(i+1)),m=a*r,fl=m*mo,imo=cpm>0?r/cpm*1000:0; tot+=fl;
+    var c=CARD[i];
+    html+='<div class="pc"><div class="pc-h" style="background:'+c.h+'"><div><div class="nm">'+p.k+'</div><div class="st">'+c.tag+' &middot; '+p.stage+'</div></div>'+
+      '<div class="pc-r"><div class="pct"'+(i===2?' style="color:#fff"':'')+'>'+(b>0?Math.round(fl/b*100):0)+'%</div><div class="tot">$'+fm(fl)+' total</div></div></div>'+
+      '<div class="pc-b"><div class="pc-box"><b>Duration:</b> '+mo+' month'+(mo>1?'s':'')+' &nbsp; <b>Monthly spend:</b> $'+fm(m)+'<br>'+
+      '<b>Account budget:</b> $'+fm(r)+' / acct / mo &nbsp; <b>Accounts:</b> '+fm(a)+'<br>'+
+      '<b>Views per account:</b> <span class="'+(imo>=p.floor?'ok':'lo')+'">'+fm(imo)+' a month</span> (floor '+fm(p.floor)+')</div>'+
+      '<h5>Goal</h5><p>'+c.goal+'</p><h5>How we know it worked</h5><ul>'+c.kpi.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul><h5>Build the list</h5><ul>'+c.steps.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div></div>';
+  });
+  document.getElementById('p-cards').innerHTML=html;
+  document.getElementById('pc-title').textContent='Suggested spend for a $'+fm(b)+' budget';
+  var res=b-tot;
+  document.getElementById('pc-res').innerHTML=res>=0?'<b>Reserve: $'+fm(res)+'</b> ('+(b>0?Math.round(res/b*100):0)+'%) held back and moved at day 30 to the play with the strongest stage movement.':'<b>Over budget by $'+fm(-res)+'.</b> Cut accounts in the table below.';
+}
+
+var STAGES=[{nm:'Awareness',tag:'Play 1',lo:30,hi:50,v:'1,500 to 2,500 views',c:'#6b7196',w:100,ri:0,
+  h:'A point of view, ungated',t:'A vertical point of view on cost-to-serve and AI-plus-human service. Analyst recognition. Blog posts and web pages.',o:'Read the point of view.'},
+ {nm:'Acquisition',tag:'Play 2',lo:45,hi:60,v:'2,500 to 3,000 views',c:'#2e3150',w:88,ri:1,
+  h:'Proof that it works, gated and ungated',t:'Client outcome stories by vertical, webinars and service-line pages.',o:'Register, or request a diagnostic.'},
+ {nm:'Acceleration',tag:'Play 3',lo:60,hi:75,v:'3,000 to 4,000 views',c:'#c2005f',w:76,ri:2,
+  h:'Lower the risk of switching',t:'Transition and risk playbook, compliance and security brief, reference clients, analyst reports.',o:'TIEC executive visit or Immersive nomination.'},
+ {nm:'Customer',tag:'Not a play',lo:60,hi:75,v:'3,000 to 4,000 views',c:'#8f94a8',w:64,ri:-1,
+  h:'Grow current clients',t:'Cross-sell and expansion content for current clients, run with the account teams.',o:'Talk to your account team.'}];
+var SC=90;
+function funnel(){
+  var h='';
+  STAGES.forEach(function(st){
+    var r=st.ri>=0?n('r'+(st.ri+1)):null, inb=r!==null&&r>=st.lo&&r<=st.hi;
+    var you=r!==null?'<div class="you" style="left:calc('+Math.min(r,SC)/SC*100+'% - 1px)" title="Your rate: $'+fm(r)+'"></div>':'';
+    var chip=r!==null?'<span class="chip '+(inb?'in':'out')+'">Your rate $'+fm(r)+(inb?': inside the range':(r<st.lo?': under the range':': above the range'))+'</span>':'<span class="chip out" style="background:#f1f2f5;color:var(--body-gray)">Not one of our three plays</span>';
+    h+='<div class="fun-r"><div class="fun-c"><h5 style="color:'+st.c+'">'+st.h+'</h5><p>'+st.t+'</p><p style="margin-top:4px"><b>The ask:</b> '+st.o+'</p></div>'+
+       '<div class="fun-s"><div style="width:'+st.w+'%;background:'+st.c+'"><b>'+st.nm+'</b><span>'+st.tag+'</span></div></div>'+
+       '<div class="fun-c"><h5 style="color:'+st.c+'">$'+st.lo+' to $'+st.hi+' &middot; '+st.v+'</h5>'+
+       '<div class="band-scale"><div class="bn2" style="left:'+st.lo/SC*100+'%;width:'+(st.hi-st.lo)/SC*100+'%;background:'+st.c+'"></div>'+you+'</div>'+
+       '<div class="band-ax"><span>$0</span><span>$45</span><span>$90</span></div>'+chip+'</div></div>';
+  });
+  document.getElementById('funnel').innerHTML=h;
+}
+function charts(){
+  var b=n('fb'),mo=n('fm'),cpm=n('fcpm'),seg='',leg='',vw='',tot=0,cols=['#6b7196','#2e3150','#c2005f'];
+  var MX=0; PLAYS.forEach(function(p,i){var r=n('r'+(i+1)); MX=Math.max(MX,p.floor*1.25,(cpm>0?r/cpm*1000:0)*1.08);});
+  PLAYS.forEach(function(p,i){
+    var a=n('a'+(i+1)),r=n('r'+(i+1)),fl=a*r*mo; tot+=fl;
+    var sh=b>0?fl/b*100:0, short=['Play 1','Play 2','Play 3'][i];
+    if(sh>0) seg+='<div style="width:'+sh+'%;background:'+cols[i]+'" title="'+p.k+': $'+fm(fl)+' ('+Math.round(sh)+'%)">'+(sh>=9?short+' '+Math.round(sh)+'%':'')+'</div>';
+    leg+='<div><span class="sw" style="background:'+cols[i]+'"></span>'+p.k+' <b>$'+fm(fl)+'</b></div>';
+    var imo=cpm>0?r/cpm*1000:0, mx=MX, ok=imo>=p.floor;
+    vw+='<div class="vrow"><div class="vl">'+p.k+'</div><div class="vtrack" title="'+fm(imo)+' views a month; minimum '+fm(p.floor)+'">'+
+        '<div class="vfill" style="width:'+Math.min(imo/mx,1)*100+'%;background:'+cols[i]+'"></div><div class="vmark" style="left:'+p.floor/mx*100+'%"></div></div>'+
+        '<div class="vv">'+fm(imo)+'<small class="'+(ok?'ok':'lo')+'">'+(ok?'Clears minimum':'Under minimum')+'</small></div></div>';
+  });
+  var res=b-tot;
+  if(res>0&&b>0){var rs=res/b*100; seg+='<div style="width:'+rs+'%;background:#d5d8e0;color:var(--dark-gray)" title="Reserve: $'+fm(res)+'">'+(rs>=9?'Reserve '+Math.round(rs)+'%':'')+'</div>';}
+  leg+='<div><span class="sw" style="background:#d5d8e0"></span>Reserve <b>$'+fm(Math.max(res,0))+'</b></div>';
+  document.getElementById('ch-split').innerHTML=seg; document.getElementById('ch-leg').innerHTML=leg; document.getElementById('ch-views').innerHTML=vw;
+  funnel();
+}
 var VIEWS=['vp','v0','v2'];
 function sv(i){
   document.querySelectorAll('.tabs button').forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
