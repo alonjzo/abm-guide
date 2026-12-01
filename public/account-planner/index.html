@@ -174,6 +174,7 @@
     <div class="section-label">How it works</div>
     <h2>Fewer accounts, funded properly, spend rising by stage</h2>
     <p>Capacity is <b>budget divided by rate</b>, not a count of accounts that qualify today. Set the rate per stage, enter how many accounts each play carries, and whatever is left becomes the reserve. If the list does not fit the budget, <b>cut accounts, not the rate</b>.</p>
+    <p style="margin-top:10px">Demandbase ads are bought by impressions. The per-account rate is a <b>planning guideline</b> so each account sees the ads often enough to engage, not a fee.</p>
     <div class="flow">
       <div class="fstep"><div class="fn">Play 1</div><h4>In-market by lane</h4><p>Aware accounts with high intent on the lane's keyword sets plus the outsourcing and competitive core.</p></div>
       <div class="fstep"><div class="fn">Play 2</div><h4>Engaged to Marketing Qualified</h4><p>Moves engaged accounts toward a meeting. Accounts enter and leave on stage change.</p></div>
@@ -198,8 +199,8 @@
       </div>
       <div class="fld">
         <label for="fcpm">CPM</label>
-        <input type="number" id="fcpm" value="15.78" min="1" step="0.01" oninput="plan()">
-        <p class="hint">FY26 blended $15.78, US $15.66. Demandbase's public calculator lists $9.60 to $18.00.</p>
+        <input type="number" id="fcpm" value="15" min="1" step="0.01" oninput="plan()">
+        <p class="hint">Use the CPM on your Demandbase plan. Demandbase's public calculator lists $9.60 to $18.00.</p>
       </div>
       <table class="plays">
         <thead><tr><th>Play</th><th style="width:74px">Accounts</th><th style="width:74px">$/acct/mo</th></tr></thead>
@@ -288,8 +289,8 @@
       </div>
       <div class="fld">
         <label for="cpm">CPM</label>
-        <input type="number" id="cpm" value="15.78" min="1" step="0.01" oninput="calc()">
-        <p class="hint">FY26 blended $15.78. US $15.66.</p>
+        <input type="number" id="cpm" value="15" min="1" step="0.01" oninput="calc()">
+        <p class="hint">Use the CPM on your Demandbase plan.</p>
       </div>
       <button class="btn" type="button" onclick="resetCalc()" style="background:#fff;color:var(--slate);border:1px solid var(--line)">Reset</button>
     </div>
@@ -343,10 +344,10 @@
     <tbody>
       <tr><td class="k">Awareness</td><td>1. In-market by lane</td><td>$35&ndash;50</td><td>1,500&ndash;2,500</td><td>$30, low end</td></tr>
       <tr><td class="k">Pipeline</td><td>2. Engaged to Marketing Qualified</td><td>$35&ndash;75</td><td>2,500&ndash;3,000</td><td>$50</td></tr>
-      <tr><td class="k">Late stage</td><td>3. Open-opportunity cover</td><td>$60&ndash;75</td><td>3,000&ndash;4,000</td><td>$70</td></tr>
+      <tr><td class="k">Customer <span style="font-weight:500;color:var(--body-gray)">(we use it for open opportunities)</span></td><td>3. Open-opportunity cover</td><td>$60&ndash;75</td><td>3,000&ndash;4,000</td><td>$70</td></tr>
     </tbody>
   </table></div>
-  <p class="src">Source: <b>Demandbase Help Center</b> advertising guidance. Creative refresh every 4&ndash;5 weeks; frequency cap 5&ndash;10 per person per day.</p>
+  <p class="src">Source: <b>Demandbase Help Center</b>, Best Practices for Budgeting an Advertising Campaign. These are planning guidelines; ads are bought by impressions. Creative refresh every 4&ndash;5 weeks; frequency cap 5&ndash;10 per person per day.</p>
 
   <div class="rule"></div>
   <div class="section-label">The observed curve</div>
@@ -443,14 +444,14 @@ function calc(){
   document.getElementById('bandrows').innerHTML=rows;
 }
 
-var DEF0={budget:3500,accounts:200,months:3,contacts:3,cpm:15.78};
+var DEF0={budget:3500,accounts:200,months:3,contacts:3,cpm:15};
 function resetCalc(){ for(var k in DEF0){ document.getElementById(k).value=DEF0[k]; } calc(); }
 var PLAYS=[{k:'1. In-market by lane',floor:1500,stage:'Aware'},
            {k:'2. Engaged to MQA',floor:2500,stage:'Engaged / MQA'},
            {k:'3. Open-opportunity cover',floor:3000,stage:'Open opp'}];
 var SPLIT=[0.45,0.35,0.20];
 
-var DEF={fb:30000,fm:3,fcpm:15.78,a1:145,r1:30,a2:65,r2:50,a3:25,r3:70,rp:6};
+var DEF={fb:30000,fm:3,fcpm:15,a1:145,r1:30,a2:65,r2:50,a3:25,r3:70,rp:6};
 function resetPlan(){ for(var k in DEF){ document.getElementById(k).value=DEF[k]; } plan(); }
 function fill(){
   var b=n('fb'),mo=Math.max(1,n('fm')),res=n('rp')/100,avail=b*(1-res);
