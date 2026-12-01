@@ -5,7 +5,7 @@
     'use strict';
 
     const currentPath = window.location.pathname;
-    const isRoot = currentPath === '/' || (currentPath.includes('index.html') && !currentPath.includes('personas') && !currentPath.includes('command-center') && !currentPath.includes('platform-guide') && !currentPath.includes('advanced-reporting') && !currentPath.includes('prompts-lab') && !currentPath.includes('roi-calculator') && !currentPath.includes('competitive-intel') && !currentPath.includes('orchestration') && !currentPath.includes('campaign-monitoring') && !currentPath.includes('guides') && !currentPath.includes('tp-services') && !currentPath.includes('campaign-playbook') && !currentPath.includes('best-practices') && !currentPath.includes('start-here') && !currentPath.includes('guides/') && !currentPath.includes('lighthouse') && !currentPath.includes('account-planner') && !currentPath.includes('training') && !currentPath.includes('global-dashboard') && !currentPath.includes('tracked-links'));
+    const isRoot = currentPath === '/' || (currentPath.includes('index.html') && !currentPath.includes('personas') && !currentPath.includes('command-center') && !currentPath.includes('platform-guide') && !currentPath.includes('advanced-reporting') && !currentPath.includes('prompts-lab') && !currentPath.includes('roi-calculator') && !currentPath.includes('competitive-intel') && !currentPath.includes('orchestration') && !currentPath.includes('campaign-monitoring') && !currentPath.includes('guides') && !currentPath.includes('tp-services') && !currentPath.includes('campaign-playbook') && !currentPath.includes('best-practices') && !currentPath.includes('start-here') && !currentPath.includes('guides/') && !currentPath.includes('lighthouse') && !currentPath.includes('account-planner') && !currentPath.includes('stage-kpis') && !currentPath.includes('training') && !currentPath.includes('global-dashboard') && !currentPath.includes('tracked-links'));
     const isPersonas = currentPath.includes('personas');
     const isCompetitiveIntel = currentPath.includes('competitive-intel') || currentPath.includes('command-center');
     const isOrchestration = currentPath.includes('orchestration');
@@ -27,6 +27,7 @@
     const isROICalculator = currentPath.includes('roi-calculator');
     const isTraining = currentPath.includes('training');
     const isPlanner = currentPath.includes('account-planner');
+    const isStageKpis = currentPath.includes('stage-kpis');
     const isGuides = currentPath.includes('guides');
     const isTPServices = currentPath.includes('tp-services');
     const isCampaignPlaybook = currentPath.includes('campaign-playbook');
@@ -42,11 +43,11 @@
     const isWorkspacesRef = currentPath.includes('workspaces-reference') || currentPath.includes('list-pulls');
     const isReferenceGroup = isAdvancedReporting;
     const isDemandbaseGroup = isPlatformGuide || isOrchestration || isWorkspacesRef || isBuyingGroups
-        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup || isPlanner;
+        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup || isPlanner || isStageKpis;
 
     function getBasePath() {
         if (isGuideGroup) return '../../';
-        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner) return '../';
+        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner || isStageKpis) return '../';
         if (isPersonas && !currentPath.endsWith('personas/index.html') && currentPath.split('/').filter(Boolean).length > 2) return '../../';
         if (isPersonas) return '../';
         return './';
@@ -84,6 +85,7 @@
                             <a href="${bp}campaign-monitoring/index.html" class="tp-nav-drop-link ${isCampaignMonitoring ? 'active' : ''}">Campaign Monitoring</a>
                             <a href="${bp}best-practices/index.html" class="tp-nav-drop-link ${isBestPractices ? 'active' : ''}">ABM Best Practices</a>
                             <a href="${bp}account-planner/index.html" class="tp-nav-drop-link ${isPlanner ? 'active' : ''}">Ad Budget Calculator</a>
+                            <a href="${bp}stage-kpis/index.html" class="tp-nav-drop-link ${isStageKpis ? 'active' : ''}">KPIs and Content by Stage</a>
                             <span class="tp-nav-drop-label">Guides &mdash; step by step</span>
                             <a href="${bp}guides/run-a-campaign/index.html" class="tp-nav-drop-link ${isRunCampaign ? 'active' : ''}">Run a US Journey campaign</a>
                             <a href="${bp}guides/read-your-campaign/index.html" class="tp-nav-drop-link ${isReadCampaign ? 'active' : ''}">Read your campaign</a>
@@ -332,6 +334,7 @@
         'global-dashboard':   ['Reporting', 'Find your market, understand the results, and <b>send reporting requests to Ana</b> through one form.'],
         'advanced-reporting': ['Budget & Planning', 'The numbers layer. <b>Every figure carries its object, window and filter</b> — quote it with the basis attached.'],
         'account-planner':    ['Planning', 'Three plays, spend rising by stage. <b>Cut accounts, not the rate</b> &mdash; check the floor before you book, not after.'],
+        'stage-kpis':         ['Campaigns', 'What to show, where, and how we know it worked. <b>Stage movement first</b> &mdash; clicks are supporting detail.'],
         'training':           ['Training', 'Standing sessions, role tracks and the material behind them. <b>Owned by Demandbase Operations</b> — if you are guessing at a platform question, raise it.'],
         'roi-calculator':     ['Retired', 'Model the business case. <b>Change the inputs</b> — the defaults are illustrative, not our numbers.'],
         'campaign-playbook':  ['Campaigns', 'How to read a campaign after launch. <b>The account is the unit</b>; people are a weighting inside it.'],

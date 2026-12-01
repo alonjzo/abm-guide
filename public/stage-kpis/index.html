@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPIs and Content by Stage | ABM Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/design-system.css">
+<script src="../assets/js/navigation.js"></script>
+<style>
+  :root{
+    --slate:#484C6A; --slate-dark:#2e3150; --pastel-slate:#c2c7cd; --pastel-slate-light:#edeaf0;
+    --pink:#ff0082; --pink-text:#ff4da6;
+    --white:#ffffff; --black:#1a1a1a; --dark-gray:#414141; --body-gray:#6b6e85; --line:#e6e8ec;
+    --mono:"SF Mono",Consolas,Menlo,monospace;
+    --good:#1f7a55; --good-bg:#eaf6f0; --warn:#8a5a00; --warn-bg:#fdf5e6; --stop:#c2005f; --stop-bg:#fdeef5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans',Arial,sans-serif;background:var(--white);color:var(--dark-gray);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+  .hero{background:var(--slate);color:var(--white);padding:72px 60px 60px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,0.03) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+  .hero-inner{max-width:1380px;margin:0 auto;position:relative;z-index:1}
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:24px}
+  .hero-kicker span{width:6px;height:6px;background:var(--pink);border-radius:50%;display:inline-block}
+  .hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.02em;max-width:22ch;line-height:1.1;margin-bottom:16px}
+  .hero-sub{font-size:16px;opacity:.82;max-width:66ch;line-height:1.6}
+  .hero-meta{font-size:12px;color:rgba(255,255,255,.6);margin-top:18px;letter-spacing:.03em}
+
+  .tabs{background:var(--white);border-bottom:1px solid var(--line);padding:0 60px;display:flex;gap:4px;position:sticky;top:0;z-index:50;overflow-x:auto}
+  .tabs button{background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;font-family:inherit;
+    font-size:14px;font-weight:600;color:var(--body-gray);padding:16px 18px;margin-bottom:-1px;white-space:nowrap;transition:.15s}
+  .tabs button:hover{color:var(--black)}
+  .tabs button[aria-selected="true"]{color:var(--slate);border-bottom-color:var(--pink);font-weight:700}
+
+  .view{display:none}.view.on{display:block}
+  .page{max-width:1380px;margin:0 auto;padding:52px 60px 90px}
+  @media(max-width:860px){.page,.hero,.tabs{padding-left:24px;padding-right:24px}}
+
+  .section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+  .section-label::before{content:'';width:18px;height:2px;background:var(--pink);display:inline-block}
+  h2{font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:700;color:var(--black);letter-spacing:-.02em;margin-bottom:8px;line-height:1.15}
+  .section-intro{font-size:15px;color:var(--body-gray);max-width:74ch;margin-bottom:24px;line-height:1.65}
+  .rule{height:1px;background:var(--line);margin:46px 0}
+
+  .band{background:var(--slate);color:#fff;border-radius:14px;padding:34px 38px}
+  .band .section-label{color:var(--pastel-slate)}
+  .band .section-label::before{background:var(--pink)}
+  .band h2{color:#fff;margin:10px 0 10px}
+  .band>p{color:#dfe1ea;font-size:15px;max-width:72ch}
+  .band b{color:#fff}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+  .fstep{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px}
+  .fstep .fn{font-size:13px;font-weight:800;color:var(--pink-text)}
+  .fstep h4{font-size:14px;color:#fff;font-weight:600;margin:6px 0 4px}
+  .fstep p{font-size:12px;color:#dfe1ea;line-height:1.45}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  .r{border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:15px 17px}
+  .r b{color:var(--black)}
+  .r p{font-size:13.5px;margin-top:3px;color:var(--body-gray)}
+  .g{border:1px solid var(--line);border-left:3px solid var(--slate);border-radius:0 12px 12px 0;padding:16px 18px}
+  .g h3{font-size:15px;color:var(--black);font-weight:700;margin-bottom:3px}
+  .g p{font-size:13.5px;color:var(--body-gray)}
+  .g .who{font-size:11px;color:var(--slate);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:8px}
+
+  .callout{background:#f6f7f9;border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:18px 22px;font-size:14.5px}
+  .callout b{color:var(--black)}
+  .callout+.callout{margin-top:12px}
+  .callout.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+  .callout.stop{background:var(--stop-bg);border-left-color:var(--stop)}
+  .callout p+p{margin-top:10px}
+
+  .bignum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.bignum{grid-template-columns:1fr}}
+  .bn{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fafbfc}
+  .bn .v{font-size:34px;font-weight:800;color:var(--slate);letter-spacing:-.03em;line-height:1}
+  .bn .v em{font-style:normal;color:var(--pink)}
+  .bn h4{font-size:13px;font-weight:700;color:var(--black);margin:8px 0 3px}
+  .bn p{font-size:12.5px;color:var(--body-gray);line-height:1.5}
+
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;overflow-x:auto}
+  .tbl-wrap table{width:100%;min-width:760px}
+  .tbl-wrap th,.tbl-wrap td{white-space:nowrap}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+  th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#fafbfc;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:800;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafbfc}
+  td.k{font-weight:700;color:var(--black);white-space:nowrap}
+  .pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+  .pill.g{background:var(--good-bg);color:var(--good)}
+  .pill.r{background:var(--stop-bg);color:var(--stop)}
+  .pill.a{background:var(--warn-bg);color:var(--warn)}
+
+  .steps{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .step{display:grid;grid-template-columns:58px 1fr;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line);background:#fff}
+  .step:last-child{border-bottom:none}
+  .step:nth-child(even){background:#fafbfc}
+  .step .n{font-size:12px;font-weight:800;color:var(--pink);letter-spacing:.05em;padding-top:2px}
+  .step h4{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--black)}
+  .step p{margin:0;font-size:13.5px;color:var(--body-gray)}
+  .step code{background:var(--pastel-slate-light);padding:2px 7px;border-radius:4px;font-size:12.5px;color:var(--slate);font-family:var(--mono);font-weight:600}
+  .src{font-size:12px;color:var(--body-gray);margin-top:12px;text-align:right}
+  .src b{color:var(--slate);font-weight:700}
+  .lead-in{font-size:17px;color:var(--black);font-weight:600;max-width:70ch;margin-bottom:18px;line-height:1.55}
+  .pinktext{color:var(--pink);font-weight:700}
+
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 26px}
+  .chev{color:#fff;padding:16px 30px 16px 26px;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,6% 50%)}
+  .chev:first-child{clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}
+  .chev .a{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .chev .b{font-size:17px;font-weight:800;margin:2px 0}
+  .chev .c{font-size:12.5px;opacity:.9}
+  @media(max-width:900px){.strip{grid-template-columns:1fr}.chev,.chev:first-child{clip-path:none;border-radius:10px}}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:980px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .col-h{padding:16px 20px;color:#fff}
+  .col-h .t{font-size:18px;font-weight:800;line-height:1.2}
+  .col-h .s{font-size:12px;color:#dfe1ea;margin-top:3px}
+  .col-b{padding:6px 20px 20px}
+  .col-b h5{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px}
+  .col-b ul{margin:0 0 0 18px}
+  .col-b li{font-size:13.5px;color:var(--dark-gray);line-height:1.5;margin-bottom:4px}
+  .col-b li b{color:var(--black)}
+  .ask{background:#f6f7f9;border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--dark-gray);margin-top:4px}
+  .bm{border:1px solid var(--line);border-radius:12px;padding:8px 22px 14px}
+  .bm-r{display:grid;grid-template-columns:200px 1fr 170px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .bm-r:last-child{border-bottom:none}
+  @media(max-width:760px){.bm-r{grid-template-columns:1fr}}
+  .bm-r .k{font-weight:800;color:var(--black);font-size:14px}
+  .bm-r .k small{display:block;font-weight:500;color:var(--body-gray);font-size:12px}
+  .trk{position:relative;height:14px;background:#f1f2f5;border-radius:4px}
+  .trk .rng{position:absolute;top:0;bottom:0;background:#6b7196;opacity:.45;border-radius:4px}
+  .trk .ours{position:absolute;top:-5px;bottom:-5px;width:3px;background:#c2005f;border-radius:2px}
+  .ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--body-gray);margin-top:3px}
+  .bm-r .v{font-size:13px;color:var(--dark-gray);text-align:right}
+  .bm-r .v b{color:var(--black)}
+  .lgd{font-size:12px;color:var(--body-gray);margin-top:10px}
+  .lgd i{display:inline-block;vertical-align:middle;margin:0 6px 0 14px}
+</style></head><body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker"><span></span>Demandbase &middot; Campaigns</div>
+    <h1>KPIs and content by stage</h1>
+    <p class="hero-sub">What to show an account, where to show it, and how we know it worked, from the first ad to a signed deal. Built for how outsourcing is bought: on a trigger, by a committee, with proof that switching is safe.</p>
+    <p class="hero-meta">Pairs with the Ad Budget Calculator &middot; benchmarks from Demandbase guidance and FY26 US results</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="section-label">The three plays</div>
+  <h2>Spend rises as accounts get closer to a deal</h2>
+  <p class="section-intro">Each play has one job. The content, the ask and the measure change with it.</p>
+  <div class="strip">
+    <div class="chev" style="background:#6b7196"><div class="a">Top of funnel</div><div class="b">Get known</div><div class="c">Play 1 &middot; $30 to $50 per account a month</div></div>
+    <div class="chev" style="background:#2e3150"><div class="a">Middle of funnel</div><div class="b">Earn the meeting</div><div class="c">Play 2 &middot; $45 to $60 per account a month</div></div>
+    <div class="chev" style="background:#c2005f"><div class="a">Bottom of funnel</div><div class="b">Make switching feel safe</div><div class="c">Play 3 &middot; $60 to $75 per account a month</div></div>
+  </div>
+
+  <div class="cols"><div class="col"><div class="col-h" style="background:#6b7196"><div class="t">Top of funnel: Awareness</div><div class="s">Play 1, In-market by lane &middot; Aware stage</div></div><div class="col-b">
+<h5 style="color:#6b7196">KPIs</h5><ul><li><b>Reach 70% or more</b> of the account list</li><li><b>40% of reached accounts</b> visit the site</li><li><b>Click-through 0.05% to 0.07%</b>; under 0.04% means rework the creative</li><li>Visits to the vertical and service-line pages</li><li><b>Accounts move from Aware to Engaged</b></li></ul>
+<h5 style="color:#6b7196">Content</h5><ul><li>A vertical point of view on cost-to-serve and AI-plus-human service</li><li>Analyst recognition</li><li>Short explainer videos, blog posts and web pages</li><li>Ungated: no form to read it</li></ul>
+<h5 style="color:#6b7196">The ask</h5><div class="ask">Read the point of view.</div>
+<h5 style="color:#6b7196">Other channels</h5><ul><li>LinkedIn awareness ads to the same accounts</li><li>Organic LinkedIn posts from TP and its leaders</li><li>Vertical and service-line pages on tp.com</li></ul></div></div><div class="col"><div class="col-h" style="background:#2e3150"><div class="t">Middle of funnel: Engaged to Marketing Qualified</div><div class="s">Play 2, Engaged to MQA &middot; Engaged and Marketing Qualified stages</div></div><div class="col-b">
+<h5 style="color:#2e3150">KPIs</h5><ul><li><b>Accounts move from Engaged to Marketing Qualified</b></li><li><b>New Marketing Qualified accounts accepted</b> by an SDR lane</li><li>Registrations and diagnostic requests</li><li>Visits to high-value pages: case studies, service lines</li><li><b>Lift of 25% to 45%</b>; 25% to 30% of accounts interact over 3 months</li></ul>
+<h5 style="color:#2e3150">Content</h5><ul><li>Client outcome stories by vertical</li><li>Webinars</li><li>Service-line pages, for example TP Collections and Intelligent Revenue-to-Cash</li><li>Gated and ungated</li></ul>
+<h5 style="color:#2e3150">The ask</h5><div class="ask">Register, or request a diagnostic.</div>
+<h5 style="color:#2e3150">Other channels</h5><ul><li>LinkedIn lead ads to engaged accounts, known contacts left out</li><li>Webinars on Goldcast</li><li>Email nurture in Marketo</li><li>SDR outreach on the Marketing Qualified alert</li></ul></div></div><div class="col"><div class="col-h" style="background:#c2005f"><div class="t">Bottom of funnel: Open opportunity</div><div class="s">Play 3, Open-opportunity cover &middot; accounts with an open deal</div></div><div class="col-b">
+<h5 style="color:#c2005f">KPIs</h5><ul><li><b>Meetings and TIEC visits</b> from these accounts</li><li><b>Opportunities move a stage</b></li><li>Deal speed against our baseline, once Salesforce confirms our cycle</li><li>Wins and expansion</li><li>Pipeline from accounts that saw the ads: <b>associated, never credited</b></li></ul>
+<h5 style="color:#c2005f">Content</h5><ul><li>Transition and risk playbook</li><li>Compliance and security posture brief</li><li>Reference clients and analyst reports</li><li>A credible transition plan</li></ul>
+<h5 style="color:#c2005f">The ask</h5><div class="ask">A TIEC executive visit or an Immersive nomination.</div>
+<h5 style="color:#c2005f">Other channels</h5><ul><li>BD outreach from the Demandbase One for Sales plays</li><li>1:1 LinkedIn messages from the BD</li><li>Executive and site visits</li><li>Email from the account team</li></ul></div></div></div>
+  <p class="src">Content categories are proposed; content owners confirm the assets for each lane. <b>A lane without stage content does not launch.</b></p>
+
+  <div class="rule"></div>
+
+  <div class="section-label">Benchmarks</div>
+  <h2>What good looks like, in numbers</h2>
+  <p class="section-intro">Demandbase's published benchmarks for a healthy campaign, with our FY26 US result where we have one.</p>
+  <div class="bm"><div class="bm-r"><div class="k">Reached<small>of targeted accounts</small></div><div><div class="trk" title="Demandbase benchmark: 70% or more"><div class="rng" style="left:70.0%;width:30.0%"></div><div class="ours" style="left:calc(70.9% - 1px)" title="Our FY26: 70.9%"></div></div><div class="ax"><span>0</span><span>100%</span></div></div><div class="v">Benchmark <b>70% or more</b><br>FY26: <b>70.9%</b></div></div><div class="bm-r"><div class="k">Visited<small>of reached accounts</small></div><div><div class="trk" title="Demandbase benchmark: About 40%"><div class="rng" style="left:40.0%;width:1.2%"></div></div><div class="ax"><span>0</span><span>100%</span></div></div><div class="v">Benchmark <b>About 40%</b></div></div><div class="bm-r"><div class="k">Interacted<small>over a 3-month campaign</small></div><div><div class="trk" title="Demandbase benchmark: 25% to 30%"><div class="rng" style="left:25.0%;width:5.0%"></div></div><div class="ax"><span>0</span><span>100%</span></div></div><div class="v">Benchmark <b>25% to 30%</b></div></div><div class="bm-r"><div class="k">Clicked<small>of reached accounts</small></div><div><div class="trk" title="Demandbase benchmark: 20% to 25%"><div class="rng" style="left:20.0%;width:5.0%"></div></div><div class="ax"><span>0</span><span>100%</span></div></div><div class="v">Benchmark <b>20% to 25%</b></div></div><div class="bm-r"><div class="k">Lifted<small>page views after the first ad</small></div><div><div class="trk" title="Demandbase benchmark: 25% to 45%"><div class="rng" style="left:25.0%;width:20.0%"></div><div class="ours" style="left:calc(38.5% - 1px)" title="Our FY26: 38.5%"></div></div><div class="ax"><span>0</span><span>100%</span></div></div><div class="v">Benchmark <b>25% to 45%</b><br>FY26: <b>38.5%</b></div></div><div class="bm-r"><div class="k">Click-through<small>of impressions</small></div><div><div class="trk" title="Demandbase benchmark: 0.05% to 0.07%"><div class="rng" style="left:50.0%;width:20.000000000000004%"></div></div><div class="ax"><span>0</span><span>0.10%</span></div></div><div class="v">Benchmark <b>0.05% to 0.07%</b></div></div></div>
+  <p class="lgd"><i style="width:18px;height:10px;background:#6b7196;opacity:.45;border-radius:2px;margin-left:0"></i>Demandbase benchmark range<i style="width:3px;height:14px;background:#c2005f"></i>Our FY26 US result</p>
+  <p class="src">Source: <b>Demandbase Help Center</b> campaign benchmarks; FY26 from the <b>Demandbase US Workspace</b>, Sep 1 2025 to Aug 31 2026.</p>
+
+  <div class="rule"></div>
+
+  <div class="section-label">How we measure</div>
+  <h2>Five rules, so the numbers hold up</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div><h4>Save a day-0 baseline</h4><p>Export each play's list on launch day. Targets are set from the baseline, not before it.</p></div></div>
+    <div class="step"><div class="n">02</div><div><h4>Save a month-end export</h4><p>So later opportunity changes do not rewrite what the campaign did.</p></div></div>
+    <div class="step"><div class="n">03</div><div><h4>Associated, never generated</h4><p>Pipeline is reported as ad exposure associated with pipeline. Ads do not get credit for a deal on their own.</p></div></div>
+    <div class="step"><div class="n">04</div><div><h4>Display and LinkedIn stay separate</h4><p>Each channel reports its own spend and results, so we can see which one did the work.</p></div></div>
+    <div class="step"><div class="n">05</div><div><h4>Stage movement first</h4><p>Leadership sees accounts that moved a stage, Marketing Qualified accounts the SDRs accepted, and meetings. Clicks and form fills are supporting detail.</p></div></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="section-label">Why not the software playbook</div>
+  <h2>We sell services, so the proof is different</h2>
+  <div class="grid2">
+    <div class="r"><b>A buying trigger, not a demo request</b><p>A contract renewal, vendor consolidation, a cost mandate, a new operations or CX leader, a merger. Target the trigger inside a lane.</p></div>
+    <div class="r"><b>A committee, not one buyer</b><p>Operations, CX, finance, procurement, IT and security, compliance. Reach the buying group and measure the account, not the form fill.</p></div>
+    <div class="r"><b>References, not a trial</b><p>Proof is client references, analyst standing, a site or TIEC visit and a credible transition plan.</p></div>
+    <div class="r"><b>Outcomes, not rate cards</b><p>Buyers hold pricing power. Lead with outcomes and how we run the whole service, not with price.</p></div>
+  </div>
+</div>
+<script src="/assets/js/back-to-top.js"></script>
+</body></html>
