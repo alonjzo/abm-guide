@@ -18,6 +18,7 @@
     const isSalesHome = isDemandbaseSales && !isSalesBD && !isSalesSDR && !isSalesABM;
     const isDemandbaseMarketing = currentPath.includes('demandbase-marketing');
     const isPromptBook = currentPath.includes('prompt-book');
+    const isSlackbotPlaybook = currentPath.includes('slackbot-prompt-playbook');
     const isBlueprint = currentPath.includes('blueprint');
     const isCampaignMonitoring = currentPath.includes('campaign-monitoring');
     const isGlobalDashboard = currentPath.includes('global-dashboard');
@@ -47,7 +48,7 @@
 
     function getBasePath() {
         if (isGuideGroup) return '../../';
-        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner || isStageKpis) return '../';
+        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner || isStageKpis || isSlackbotPlaybook) return '../';
         if (isPersonas && !currentPath.endsWith('personas/index.html') && currentPath.split('/').filter(Boolean).length > 2) return '../../';
         if (isPersonas) return '../';
         return './';
@@ -69,6 +70,7 @@
                     <a href="${bp}tp-services/index.html" class="tp-nav-link ${isTPServices ? 'active' : ''}" title="What TP sells and what we call it">TP Services and TP.ai</a>
                     <a href="${bp}lighthouse/index.html" class="tp-nav-link ${isLighthouse ? 'active' : ''}" title="Account intelligence and the US target-account universe">Lighthouse</a>
                     <a href="${bp}prompt-book/index.html" class="tp-nav-link ${isPromptBook ? 'active' : ''}" title="70 ready-to-use Claude prompts for Content, ABX and Events">Claude Prompt Book</a>
+                    <a href="${bp}slackbot-prompt-playbook/index.html" class="tp-nav-link ${isSlackbotPlaybook ? 'active' : ''}" title="For SDRs: copy-ready Slackbot prompts that set the campaign status, Lead Stage and Lead Status">Slackbot Prompt Playbook</a>
                     <a href="${bp}blueprint/index.html" class="tp-nav-link ${isBlueprint ? 'active' : ''}" title="TP Growth Marketing Blueprint V10 — reading edition">Blueprint</a>
 
                     <div class="tp-nav-group ${isDemandbaseGroup ? 'active' : ''}">
@@ -324,7 +326,8 @@
         'workspaces-reference':['Platform', 'Where lists come from and which workspace owns what. <b>Build in US, push to Global only for advertising.</b>'],
         'buying-groups':      ['Targeting', 'The personas inside an account. <b>This is the targeting layer</b> — align titles here, never to LinkedIn seniority buckets.'],
         'campaign-monitoring':['Campaigns', 'Reading a campaign once it is live — what matters, what is noise. <b>Lift needs a baseline</b>, not a gut feel.'],
-        'demandbase-marketing':['AI', 'Prompts that work against our data. <b>Ask in plain English</b>, export the list, route it to a tracked campaign.'],
+        'slackbot-prompt-playbook':['SDR', 'Copy the prompt for what happened, fill the brackets, drop it in Slackbot. <b>Always name the campaign</b> &mdash; Slackbot never guesses.'],
+        'demandbase-marketing':['AI','Prompts that work against our data. <b>Ask in plain English</b>, export the list, route it to a tracked campaign.'],
         'demandbase-sales-bd-playbook':['DB Sales', 'The Business Developer guide to Demandbase One for Sales. <b>Start every AI Chat prompt with your full name and "US accounts only."</b>'],
         'demandbase-sales-sdr-playbook':['DB Sales', 'The SDR guide: daily start, the 10-day sequence and the handoff. <b>Log every touch in Salesforce</b> so the no-sales-touch filter stays true.'],
         'demandbase-sales-abm-campaign':['DB Sales', 'Turn what you find into a campaign request. <b>You bring the accounts and the field insight</b>; your ABM manager owns strategy, messaging and budget.'],
