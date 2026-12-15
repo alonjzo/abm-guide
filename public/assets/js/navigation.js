@@ -83,6 +83,10 @@
                         </div>
                     </div>
                     <a href="${bp}lighthouse/index.html" class="tp-nav-link ${isLighthouse ? 'active' : ''}" title="Account intelligence and the US target-account universe">Lighthouse</a>
+                    </div>
+                    <a href="${bp}prompt-book/index.html" class="tp-nav-link ${isPromptBook ? 'active' : ''}" title="70 ready-to-use Claude prompts for Content, ABX and Events">Claude Prompt Book</a>
+                    </div>
+                    <a href="${bp}blueprint/index.html" class="tp-nav-link ${isBlueprint ? 'active' : ''}" title="TP Growth Marketing Blueprint V10 — reading edition">Blueprint</a>
                     <div class="tp-nav-group ${isABMGroup ? 'active' : ''}">
                         <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">ABM${newABM}
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -92,8 +96,6 @@
                             <a href="${bp}persona-mapping/index.html" class="tp-nav-drop-link ${isPersonaMapping ? 'active' : ''}">Persona Mapping${newABM}</a>
                             <a href="${bp}personas/index.html" class="tp-nav-drop-link ${isPersonas ? 'active' : ''}">Persona Cards</a>
                         </div>
-                    </div>
-                    <a href="${bp}prompt-book/index.html" class="tp-nav-link ${isPromptBook ? 'active' : ''}" title="70 ready-to-use Claude prompts for Content, ABX and Events">Claude Prompt Book</a>
                     <div class="tp-nav-group ${(isSlackbotPlaybook || isSalesSDR) ? 'active' : ''}">
                         <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">SDR
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -103,8 +105,6 @@
                             <a href="${bp}slackbot-prompt-playbook/index.html" class="tp-nav-drop-link ${isSlackbotPlaybook ? 'active' : ''}">Slackbot Prompt Playbook</a>
                             <a href="${bp}demandbase-sales-sdr-playbook/index.html" class="tp-nav-drop-link ${isSalesSDR ? 'active' : ''}">Demandbase SDR playbook</a>
                         </div>
-                    </div>
-                    <a href="${bp}blueprint/index.html" class="tp-nav-link ${isBlueprint ? 'active' : ''}" title="TP Growth Marketing Blueprint V10 — reading edition">Blueprint</a>
 
                     <div class="tp-nav-group ${isDemandbaseGroup ? 'active' : ''}">
                         <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">Demandbase
