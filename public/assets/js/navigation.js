@@ -71,8 +71,17 @@
                     <span>ABM Suite</span>
                 </a>
                 <div class="tp-nav-links">
-                    <a href="${bp}start-here/index.html" class="tp-nav-link ${isStartHere ? 'active' : ''}" title="What this site is and where to go first">Start Here</a>
-                    <a href="${bp}tp-services/index.html" class="tp-nav-link ${isTPServices ? 'active' : ''}" title="What TP sells and what we call it">TP Services and TP.ai</a>
+                    <div class="tp-nav-group ${(isStartHere || isTPServices) ? 'active' : ''}">
+                        <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">Start Here
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="tp-nav-dropdown">
+                            <span class="tp-nav-drop-label">New to the site</span>
+                            <a href="${bp}start-here/index.html" class="tp-nav-drop-link ${isStartHere ? 'active' : ''}" title="What this site is and where to go first">Start Here: the tour</a>
+                            <span class="tp-nav-drop-label">What we sell</span>
+                            <a href="${bp}tp-services/index.html" class="tp-nav-drop-link ${isTPServices ? 'active' : ''}" title="What TP sells and what we call it">TP Services and TP.ai</a>
+                        </div>
+                    </div>
                     <a href="${bp}lighthouse/index.html" class="tp-nav-link ${isLighthouse ? 'active' : ''}" title="Account intelligence and the US target-account universe">Lighthouse</a>
                     <div class="tp-nav-group ${isABMGroup ? 'active' : ''}">
                         <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">ABM${newABM}
