@@ -49,7 +49,7 @@
     const isWorkspacesRef = currentPath.includes('workspaces-reference') || currentPath.includes('list-pulls');
     const isReferenceGroup = isAdvancedReporting;
     const isDemandbaseGroup = isPlatformGuide || isOrchestration || isWorkspacesRef || isBuyingGroups
-        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup || isPlanner || isStageKpis;
+        || isCampaignMonitoring || isBestPractices || isDemandbaseMarketing || isJourneyStages || isGuideGroup || isPlanner || isStageKpis || isAdvancedReporting;
 
     function getBasePath() {
         if (isGuideGroup) return '../../';
@@ -129,6 +129,8 @@
                             <a href="${bp}guides/build-your-list/index.html" class="tp-nav-drop-link ${isBuildList ? 'active' : ''}">Build your account list</a>
                             <span class="tp-nav-drop-label">AI</span>
                             <a href="${bp}demandbase-marketing/index.html" class="tp-nav-drop-link ${isDemandbaseMarketing ? 'active' : ''}">DB AI Prompt Library</a>
+                            <span class="tp-nav-drop-label">Reporting</span>
+                            <a href="${bp}advanced-reporting/index.html" class="tp-nav-drop-link ${isAdvancedReporting ? 'active' : ''}">Advanced Reporting</a>
                         </div>
                     </div>
 
@@ -150,7 +152,6 @@
                     <a href="${bp}global-dashboard/index.html" class="tp-nav-link ${isGlobalDashboard ? 'active' : ''}" title="Read the Global Dashboard and request reporting help">Global Dashboard</a>
                     <a href="${bp}training/index.html" class="tp-nav-link ${isTraining ? 'active' : ''}">Training</a>
 
-                    <a href="${bp}advanced-reporting/index.html" class="tp-nav-link ${isAdvancedReporting ? 'active' : ''}">Advanced Reporting</a>
                 </div>
 
                 <button class="tp-nav-toggle" aria-label="Menu">
