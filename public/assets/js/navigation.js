@@ -85,6 +85,7 @@
                     <a href="${bp}lighthouse/index.html" class="tp-nav-link ${isLighthouse ? 'active' : ''}" title="Account intelligence and the US target-account universe">Lighthouse</a>
                     <a href="${bp}prompt-book/index.html" class="tp-nav-link ${isPromptBook ? 'active' : ''}" title="70 ready-to-use Claude prompts for Content, ABX and Events">Claude Prompt Book</a>
                     <a href="${bp}blueprint/index.html" class="tp-nav-link ${isBlueprint ? 'active' : ''}" title="TP Growth Marketing Blueprint V10 — reading edition">Blueprint</a>
+                    <a href="${bp}tracked-links/index.html" class="tp-nav-link ${isTrackedLinks ? 'active' : ''}" title="How to build tracked campaign links">UTM Generator</a>
                     <div class="tp-nav-group ${isABMGroup ? 'active' : ''}">
                         <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">ABM${newABM}
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -147,7 +148,6 @@
 
                     <a href="${bp}competitive-intel/index.html" class="tp-nav-link ${isCompetitiveIntel ? 'active' : ''}">Competitive Intel</a>
                     <a href="${bp}global-dashboard/index.html" class="tp-nav-link ${isGlobalDashboard ? 'active' : ''}" title="Read the Global Dashboard and request reporting help">Global Dashboard</a>
-                    <a href="${bp}tracked-links/index.html" class="tp-nav-link ${isTrackedLinks ? 'active' : ''}" title="How to build tracked campaign links">UTM Generator</a>
                     <a href="${bp}training/index.html" class="tp-nav-link ${isTraining ? 'active' : ''}">Training</a>
 
                     <a href="${bp}advanced-reporting/index.html" class="tp-nav-link ${isAdvancedReporting ? 'active' : ''}">Advanced Reporting</a>
