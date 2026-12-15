@@ -5,7 +5,7 @@
     'use strict';
 
     const currentPath = window.location.pathname;
-    const isRoot = currentPath === '/' || (currentPath.includes('index.html') && !currentPath.includes('personas') && !currentPath.includes('command-center') && !currentPath.includes('platform-guide') && !currentPath.includes('advanced-reporting') && !currentPath.includes('prompts-lab') && !currentPath.includes('roi-calculator') && !currentPath.includes('competitive-intel') && !currentPath.includes('orchestration') && !currentPath.includes('campaign-monitoring') && !currentPath.includes('guides') && !currentPath.includes('tp-services') && !currentPath.includes('campaign-playbook') && !currentPath.includes('best-practices') && !currentPath.includes('start-here') && !currentPath.includes('guides/') && !currentPath.includes('lighthouse') && !currentPath.includes('account-planner') && !currentPath.includes('stage-kpis') && !currentPath.includes('training') && !currentPath.includes('global-dashboard') && !currentPath.includes('tracked-links'));
+    const isRoot = currentPath === '/' || (currentPath.includes('index.html') && !currentPath.includes('personas') && !currentPath.includes('command-center') && !currentPath.includes('platform-guide') && !currentPath.includes('advanced-reporting') && !currentPath.includes('prompts-lab') && !currentPath.includes('roi-calculator') && !currentPath.includes('competitive-intel') && !currentPath.includes('orchestration') && !currentPath.includes('campaign-monitoring') && !currentPath.includes('guides') && !currentPath.includes('tp-services') && !currentPath.includes('campaign-playbook') && !currentPath.includes('best-practices') && !currentPath.includes('start-here') && !currentPath.includes('guides/') && !currentPath.includes('lighthouse') && !currentPath.includes('account-planner') && !currentPath.includes('stage-kpis') && !currentPath.includes('training') && !currentPath.includes('global-dashboard') && !currentPath.includes('tracked-links') && !currentPath.includes('persona-mapping'));
     const isPersonas = currentPath.includes('personas');
     const isCompetitiveIntel = currentPath.includes('competitive-intel') || currentPath.includes('command-center');
     const isOrchestration = currentPath.includes('orchestration');
@@ -36,6 +36,11 @@
     const isBestPractices = currentPath.includes('best-practices');
     const isStartHere = currentPath.includes('start-here');
     const isLighthouse = currentPath.includes('lighthouse');
+    const isPersonaMapping = currentPath.includes('persona-mapping');
+    const isABMGroup = isPersonaMapping || isPersonas;
+    // The New tag on the ABM menu removes itself on February 15, 2027
+    const showNewABM = new Date() < new Date('2027-02-15T00:00:00');
+    const newABM = showNewABM ? ' <span class="tp-new-badge">New</span>' : '';
     const isRunCampaign = currentPath.includes('run-a-campaign');
     const isReadCampaign = currentPath.includes('read-your-campaign');
     const isOptimize = currentPath.includes('optimize-mid-flight');
@@ -48,7 +53,7 @@
 
     function getBasePath() {
         if (isGuideGroup) return '../../';
-        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner || isStageKpis || isSlackbotPlaybook) return '../';
+        if (isGlobalDashboard || isTrackedLinks || isCompetitiveIntel || isPlatformGuide || isDemandbaseSales || isDemandbaseMarketing || isAdvancedReporting || isPromptsLab || isROICalculator || isOrchestration || isCampaignMonitoring || isGuides || isBuyingGroups || isWorkspacesRef || isTPServices || isCampaignPlaybook || isBestPractices || isStartHere || isLighthouse || isPlanner || isStageKpis || isSlackbotPlaybook || isPersonaMapping) return '../';
         if (isPersonas && !currentPath.endsWith('personas/index.html') && currentPath.split('/').filter(Boolean).length > 2) return '../../';
         if (isPersonas) return '../';
         return './';
@@ -69,8 +74,27 @@
                     <a href="${bp}start-here/index.html" class="tp-nav-link ${isStartHere ? 'active' : ''}" title="What this site is and where to go first">Start Here</a>
                     <a href="${bp}tp-services/index.html" class="tp-nav-link ${isTPServices ? 'active' : ''}" title="What TP sells and what we call it">TP Services and TP.ai</a>
                     <a href="${bp}lighthouse/index.html" class="tp-nav-link ${isLighthouse ? 'active' : ''}" title="Account intelligence and the US target-account universe">Lighthouse</a>
+                    <div class="tp-nav-group ${isABMGroup ? 'active' : ''}">
+                        <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">ABM${newABM}
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="tp-nav-dropdown">
+                            <span class="tp-nav-drop-label">Who to target</span>
+                            <a href="${bp}persona-mapping/index.html" class="tp-nav-drop-link ${isPersonaMapping ? 'active' : ''}">Persona Mapping${newABM}</a>
+                            <a href="${bp}personas/index.html" class="tp-nav-drop-link ${isPersonas ? 'active' : ''}">Persona Cards</a>
+                        </div>
+                    </div>
                     <a href="${bp}prompt-book/index.html" class="tp-nav-link ${isPromptBook ? 'active' : ''}" title="70 ready-to-use Claude prompts for Content, ABX and Events">Claude Prompt Book</a>
-                    <a href="${bp}slackbot-prompt-playbook/index.html" class="tp-nav-link ${isSlackbotPlaybook ? 'active' : ''}" title="For SDRs: copy-ready Slackbot prompts that set the campaign status, Lead Stage and Lead Status">Slackbot Prompt Playbook</a>
+                    <div class="tp-nav-group ${(isSlackbotPlaybook || isSalesSDR) ? 'active' : ''}">
+                        <button class="tp-nav-link tp-nav-group-btn" aria-expanded="false" aria-haspopup="true">SDR
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="tp-nav-dropdown">
+                            <span class="tp-nav-drop-label">For SDRs</span>
+                            <a href="${bp}slackbot-prompt-playbook/index.html" class="tp-nav-drop-link ${isSlackbotPlaybook ? 'active' : ''}">Slackbot Prompt Playbook</a>
+                            <a href="${bp}demandbase-sales-sdr-playbook/index.html" class="tp-nav-drop-link ${isSalesSDR ? 'active' : ''}">Demandbase SDR playbook</a>
+                        </div>
+                    </div>
                     <a href="${bp}blueprint/index.html" class="tp-nav-link ${isBlueprint ? 'active' : ''}" title="TP Growth Marketing Blueprint V10 — reading edition">Blueprint</a>
 
                     <div class="tp-nav-group ${isDemandbaseGroup ? 'active' : ''}">
@@ -113,7 +137,6 @@
                     </div>
 
                     <a href="${bp}competitive-intel/index.html" class="tp-nav-link ${isCompetitiveIntel ? 'active' : ''}">Competitive Intel</a>
-                    <a href="${bp}personas/index.html" class="tp-nav-link ${isPersonas ? 'active' : ''}">Persona Cards</a>
                     <a href="${bp}global-dashboard/index.html" class="tp-nav-link ${isGlobalDashboard ? 'active' : ''}" title="Read the Global Dashboard and request reporting help">Global Dashboard</a>
                     <a href="${bp}tracked-links/index.html" class="tp-nav-link ${isTrackedLinks ? 'active' : ''}" title="How to build tracked campaign links">UTM Generator</a>
                     <a href="${bp}training/index.html" class="tp-nav-link ${isTraining ? 'active' : ''}">Training</a>
@@ -251,6 +274,12 @@
                 cursor: default;
             }
             .tp-nav-soon:hover { background: none; color: #C2C7CD; }
+            .tp-new-badge {
+                font-size: 0.58rem; font-weight: 700; letter-spacing: 0.5px;
+                color: #fff; background: #FF0082;
+                border-radius: 10px; padding: 2px 7px; margin-left: 4px;
+                white-space: nowrap; vertical-align: middle;
+            }
             .tp-soon-badge {
                 font-size: 0.58rem; font-weight: 700; letter-spacing: 0.5px;
                 text-transform: uppercase;
@@ -345,6 +374,7 @@
         'optimize-mid-flight': ['Guide', 'Signal, window, move &mdash; one change at a time. <b>Wait the window before you touch it</b>; most mid-flight damage is week-one noise.'],
         'run-a-campaign':     ['Guide', 'Build a US Journey campaign in the right order &mdash; Inventory Planner first, then the five builder steps. <b>Reach before build, journey before creative.</b>'],
         'build-your-list':    ['Guide', 'Who to target, and whether we hold any people there. <b>Only 24% of T2&ndash;T5 accounts have a known contact</b> &mdash; check before you promise a person audience.'],
+        'persona-mapping':    ['Targeting', 'Which job titles count as a buyer for each line of business, and how a title is read into a type of work. <b>If a title is not here, it is not pulled.</b>'],
         'lighthouse':         ['Account intelligence', 'Where the target-account universe comes from &mdash; research, tiering, buyer groups. <b>Check the universe before requesting anything new.</b>'],
         'start-here':         ['Orientation', 'What this site is and where to go first. <b>The Tour</b> explains every tab in one line each.']
     };
